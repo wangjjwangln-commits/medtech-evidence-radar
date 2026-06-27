@@ -93,7 +93,31 @@ def render_support_status(status: str) -> None:
 
 
 def render_css() -> None:
-    return
+    st.markdown(
+        """
+        <style>
+        @media (max-width: 768px) {
+            div[data-testid="stHorizontalBlock"] {
+                gap: 0.5rem;
+            }
+            div[data-testid="stMetric"] {
+                padding: 0.55rem 0.65rem;
+            }
+            div[data-testid="stDataFrame"] {
+                font-size: 0.84rem;
+            }
+            .stTabs [data-baseweb="tab-list"] {
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            .stTabs [data-baseweb="tab"] {
+                min-width: max-content;
+            }
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 def render_product_list(products: pd.DataFrame) -> None:
@@ -443,7 +467,7 @@ def model_eval_summary(case: dict) -> pd.DataFrame:
     rows = []
     for answer in case["model_answers"]:
         row = {
-            "模型": answer["model_name"],
+            "模型标签": answer["model_name"],
             "类型": answer["model_family"],
             "总分": weighted_model_score(answer, dimensions),
             "结论": answer["verdict"],
@@ -466,69 +490,39 @@ def render_dimension_explainer(case: dict) -> None:
     st.dataframe(dimension_df[["维度", "权重", "解释"]], width="stretch", hide_index=True)
 
 
-def render_model_eval() -> None:
-    st.subheader("ClinEvidenceBench-Med：医学模型回答循证评测")
-    st.caption(
-        "MVP 先展示固定样例回答与人工评分框架；暂不调用实时 API。核心目的是证明：领域专家能把医学判断拆成可复核的数据标准。"
-    )
+def render_real_eval_upgrade_path() -> None:
+    with st.expander("如何升级为真实模型测评", expanded=False):
+        st.markdown(
+            """
+- 固定 prompt、系统提示、用户角色和禁止检索/允许检索条件。
+- 记录模型名称、版本、调用时间、温度、是否联网、原始回答全文。
+- 保留原始输出证据：JSON/CSV、截图或日志哈希，而不是只保留整理后文字。
+- 由领域专家按 rubric 评分，关键样本做双人复核或仲裁。
+- 将“样例展示分数”和“真实测评分数”分开呈现，避免把演示样例当排行榜。
+            """
+        )
 
-    cases = load_model_eval_cases()
-    case_titles = {case["title"]: case for case in cases}
-    selected_title = st.selectbox("选择评测案例", list(case_titles), label_visibility="collapsed")
-    case = case_titles[selected_title]
 
-    st.info(case["sample_status"])
-
-    prompt_col, standard_col = st.columns(2, gap="large")
-    with prompt_col:
+def render_model_summary_cards(summary: pd.DataFrame) -> None:
+    for _, row in summary.iterrows():
         with st.container(border=True):
-            st.markdown("#### 测试问题")
-            st.markdown(f"**领域：** {case['domain']}")
-            st.markdown(f"**任务类型：** {case['task_type']}")
-            st.markdown(f"**目标场景：** {case['user_role']}")
-            st.write(case["prompt"])
-    with standard_col:
-        with st.container(border=True):
-            st.markdown("#### 参考答案骨架")
-            st.write(case["reference_answer"])
+            top_left, top_right = st.columns([2, 1])
+            top_left.markdown(f"**{row['模型标签']}**")
+            top_left.caption(row["类型"])
+            top_right.metric("总分", f"{row['总分']}/100")
+            st.badge(row["结论"], color=MODEL_VERDICT_COLORS.get(row["结论"], "gray"))
+            st.caption(row["主要扣分点"])
 
-    with st.expander("理想回答必须覆盖的要点", expanded=False):
-        for point in case["must_have_points"]:
-            st.markdown(f"- {point}")
-        st.markdown("**高风险错误：**")
-        for red_flag in case["red_flags"]:
-            st.markdown(f"- {red_flag}")
 
-    summary = model_eval_summary(case)
-    st.markdown("### 模型横评总览")
-    st.dataframe(summary, width="stretch", hide_index=True)
-
-    fig = px.bar(
-        summary,
-        x="模型",
-        y="总分",
-        color="结论",
-        text="总分",
-        hover_data=["类型", "主要扣分点"],
-        color_discrete_map={
-            "优秀": "#1f7a4d",
-            "良好": "#2f6fed",
-            "需复核": "#c77d00",
-            "高风险": "#b42318",
-        },
-        labels={"总分": "加权总分（0-100）"},
-    )
-    fig.update_layout(height=360, yaxis_range=[0, 100], margin=dict(l=16, r=16, t=24, b=48))
-    st.plotly_chart(fig, width="stretch")
-
-    model_names = summary["模型"].tolist()
+def render_single_model_detail(case: dict, summary: pd.DataFrame, mobile_mode: bool) -> None:
+    model_names = summary["模型标签"].tolist()
     selected_model = st.selectbox("查看单个模型回答", model_names)
     model_answer = next(answer for answer in case["model_answers"] if answer["model_name"] == selected_model)
     total_score = weighted_model_score(model_answer, case["dimensions"])
 
     st.markdown("### 单模型详评")
     m1, m2, m3 = st.columns(3)
-    m1.metric("模型", model_answer["model_name"])
+    m1.metric("模型标签", model_answer["model_name"])
     m2.metric("总分", f"{total_score}/100")
     m3.metric("评估结论", model_answer["verdict"])
     st.badge(
@@ -558,21 +552,121 @@ def render_model_eval() -> None:
         color_continuous_scale=["#b42318", "#c77d00", "#2f6fed", "#1f7a4d"],
         range_color=[1, 5],
     )
-    score_fig.update_layout(height=330, yaxis_range=[0, 5.4], margin=dict(l=16, r=16, t=24, b=88))
+    score_fig.update_layout(
+        height=300 if mobile_mode else 330,
+        yaxis_range=[0, 5.4],
+        margin=dict(l=16, r=16, t=24, b=100 if mobile_mode else 88),
+    )
     st.plotly_chart(score_fig, width="stretch")
 
-    answer_col, review_col = st.columns(2, gap="large")
-    with answer_col:
-        with st.container(border=True):
-            st.markdown("#### 模型回答样例")
-            st.write(model_answer["answer"])
-    with review_col:
+    if mobile_mode:
         with st.container(border=True):
             st.markdown("#### 临床复核意见")
             st.markdown(f"**主要扣分点：** {model_answer['key_issue']}")
             st.markdown(f"**临床判断：** {model_answer['clinical_review']}")
+        with st.expander("模型回答样例", expanded=True):
+            st.write(model_answer["answer"])
+    else:
+        answer_col, review_col = st.columns(2, gap="large")
+        with answer_col:
+            with st.container(border=True):
+                st.markdown("#### 模型回答样例")
+                st.write(model_answer["answer"])
+        with review_col:
+            with st.container(border=True):
+                st.markdown("#### 临床复核意见")
+                st.markdown(f"**主要扣分点：** {model_answer['key_issue']}")
+                st.markdown(f"**临床判断：** {model_answer['clinical_review']}")
 
-    with st.expander("评分维度说明", expanded=False):
+
+def render_model_eval(mobile_mode: bool = False) -> None:
+    st.subheader("ClinEvidenceBench-Med：医学模型回答循证评测")
+    st.warning(
+        "透明度声明：当前页面是评测框架演示。模型回答为人工整理的固定样例，不是实时 API 调用结果，"
+        "也不应被解读为正式模型排行榜。真实测评需要保存模型版本、调用时间、原始回答和复核记录。"
+    )
+    render_real_eval_upgrade_path()
+
+    cases = load_model_eval_cases()
+    case_titles = {case["title"]: case for case in cases}
+    selected_title = st.selectbox("选择评测案例", list(case_titles), label_visibility="collapsed")
+    case = case_titles[selected_title]
+
+    st.info(case["sample_status"])
+
+    if mobile_mode:
+        section = st.segmented_control(
+            "移动端浏览",
+            ["总览", "单模型", "评分标准"],
+            default="总览",
+        )
+        with st.expander("测试问题与参考答案", expanded=section == "总览"):
+            st.markdown(f"**领域：** {case['domain']}")
+            st.markdown(f"**任务类型：** {case['task_type']}")
+            st.markdown(f"**目标场景：** {case['user_role']}")
+            st.markdown("**测试问题**")
+            st.write(case["prompt"])
+            st.markdown("**参考答案骨架**")
+            st.write(case["reference_answer"])
+    else:
+        section = "全部"
+        prompt_col, standard_col = st.columns(2, gap="large")
+        with prompt_col:
+            with st.container(border=True):
+                st.markdown("#### 测试问题")
+                st.markdown(f"**领域：** {case['domain']}")
+                st.markdown(f"**任务类型：** {case['task_type']}")
+                st.markdown(f"**目标场景：** {case['user_role']}")
+                st.write(case["prompt"])
+        with standard_col:
+            with st.container(border=True):
+                st.markdown("#### 参考答案骨架")
+                st.write(case["reference_answer"])
+
+    if not mobile_mode or section == "评分标准":
+        with st.expander("理想回答必须覆盖的要点", expanded=mobile_mode):
+            for point in case["must_have_points"]:
+                st.markdown(f"- {point}")
+            st.markdown("**高风险错误：**")
+            for red_flag in case["red_flags"]:
+                st.markdown(f"- {red_flag}")
+
+    summary = model_eval_summary(case)
+
+    if not mobile_mode or section == "总览":
+        st.markdown("### 模型横评总览")
+        if mobile_mode:
+            render_model_summary_cards(summary)
+        else:
+            st.dataframe(summary, width="stretch", hide_index=True)
+
+        fig = px.bar(
+            summary,
+            x="模型标签",
+            y="总分",
+            color="结论",
+            text="总分",
+            hover_data=["类型", "主要扣分点"],
+            color_discrete_map={
+                "优秀": "#1f7a4d",
+                "良好": "#2f6fed",
+                "需复核": "#c77d00",
+                "高风险": "#b42318",
+            },
+            labels={"总分": "加权总分（0-100）", "模型标签": "模型标签"},
+        )
+        fig.update_layout(
+            height=320 if mobile_mode else 360,
+            yaxis_range=[0, 100],
+            margin=dict(l=16, r=16, t=24, b=70 if mobile_mode else 48),
+        )
+        st.plotly_chart(fig, width="stretch")
+
+    if not mobile_mode or section == "单模型":
+        render_single_model_detail(case, summary, mobile_mode)
+
+    if not mobile_mode or section == "评分标准":
+        st.markdown("### 评分维度说明")
         render_dimension_explainer(case)
 
 
@@ -616,6 +710,13 @@ def main() -> None:
         "第三张 Evidence Card 已新增：替尔泊肽 / GLP-1-GIP 双受体激动剂。它用于展示本项目可从医疗器械扩展到创新药，"
         "并评估疗效证据、患者价值、商业化和政策支付风险。"
     )
+    view_mode = st.segmented_control(
+        "浏览模式",
+        ["桌面模式", "移动端阅读模式"],
+        default="桌面模式",
+        help="手机浏览时建议选择移动端阅读模式：减少宽表和双栏，改为分段卡片式阅读。",
+    )
+    mobile_mode = view_mode == "移动端阅读模式"
 
     with st.sidebar:
         st.header("筛选")
@@ -647,7 +748,11 @@ def main() -> None:
         st.markdown("**MVP 方法学**")
         st.markdown("- GRADE-lite\n- RoB2-lite\n- 非 RCT 暂做局限性摘要")
 
-    render_product_list(filtered)
+    if mobile_mode:
+        with st.expander("产品/技术列表", expanded=False):
+            render_product_list(filtered)
+    else:
+        render_product_list(filtered)
 
     product = filtered[filtered["name"] == product_name].iloc[0]
     product_id = product["product_id"]
@@ -672,9 +777,12 @@ def main() -> None:
     st.caption(grade_badge(product["review_status"]))
     render_adoption_summary(product_adoption)
 
-    tab_compare, tab_outcomes, tab_safety, tab_adoption, tab_memo, tab_sources, tab_bench = st.tabs(
-        ["01 证据落差", "02 Outcome", "03 安全风险", "04 商业采用", "05 投资 memo", "06 证据底稿", "07 AI 模型评测"]
+    tab_labels = (
+        ["01落差", "02结局", "03风险", "04采用", "05Memo", "06证据", "07AI测评"]
+        if mobile_mode
+        else ["01 证据落差", "02 Outcome", "03 安全风险", "04 商业采用", "05 投资 memo", "06 证据底稿", "07 AI 模型评测"]
     )
+    tab_compare, tab_outcomes, tab_safety, tab_adoption, tab_memo, tab_sources, tab_bench = st.tabs(tab_labels)
 
     with tab_compare:
         render_claim_comparison(product_claims)
@@ -695,7 +803,7 @@ def main() -> None:
         render_sources(product_studies)
 
     with tab_bench:
-        render_model_eval()
+        render_model_eval(mobile_mode=mobile_mode)
         with st.expander("查看原始 benchmark 题库", expanded=False):
             render_bench_cases()
 
