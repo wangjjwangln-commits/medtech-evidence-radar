@@ -44,6 +44,81 @@ SUPPORT_BADGE_COLORS = {
     "insufficient": "gray",
 }
 
+CLAIM_BRIEFS = {
+    "c_spine_001": {
+        "claim": "置钉精度更高",
+        "evidence": "RCT/meta 支持影像学置钉精度提升；硬临床获益仍未证实。",
+        "clinical": "是真技术信号，但不能直接等同于安全性改善。",
+        "investment": "可进尽调，重点追问复杂病例价值和硬终点。",
+    },
+    "c_spine_002": {
+        "claim": "减少术者辐射",
+        "evidence": "术者辐射下降有支持；患者和全流程辐射仍需拆分。",
+        "clinical": "对医生采用有吸引力，但要看是否拖慢流程。",
+        "investment": "可做采用卖点，不宜作为核心投资主轴。",
+    },
+    "c_spine_003": {
+        "claim": "提升手术效率",
+        "evidence": "手术时间证据不稳定，部分研究相当或更长。",
+        "clinical": "效率高度依赖团队磨合、注册流程和病例复杂度。",
+        "investment": "必须用中心访谈和真实世界流程数据验证。",
+    },
+    "c_spine_004": {
+        "claim": "提升手术安全性",
+        "evidence": "并发症、再手术率和 PROMs 证据仍不足。",
+        "clinical": "不能从“更准”直接推导到“更安全”。",
+        "investment": "宣传强度下调，尽调转向硬终点和故障处置。",
+    },
+    "c_vertebral_001": {
+        "claim": "快速缓解疼痛",
+        "evidence": "急性重痛人群可能获益；sham RCT 结论存在分歧。",
+        "clinical": "关键是选对急性、责任椎体明确、重痛患者。",
+        "investment": "真实需求存在，但市场叙事应收窄。",
+    },
+    "c_vertebral_002": {
+        "claim": "降低后续骨折",
+        "evidence": "现有 RCT 不能证明降低新发或邻近骨折风险。",
+        "clinical": "后续骨折更多取决于骨质疏松长期管理。",
+        "investment": "不宜作为核心卖点，应绑定长期管理方案。",
+    },
+    "c_vertebral_003": {
+        "claim": "微创且并发症少",
+        "evidence": "微创属性明确；骨水泥渗漏和低频重症风险需监测。",
+        "clinical": "多数渗漏可能无症状，但低频事件影响大。",
+        "investment": "材料、黏度控制和术者培训可能形成壁垒。",
+    },
+    "c_vertebral_004": {
+        "claim": "适合多数压缩骨折",
+        "evidence": "证据不支持常规泛化，获益更可能集中在窄人群。",
+        "clinical": "核心问题不是能不能做，而是谁最该做。",
+        "investment": "适应症过宽会放大支付和监管风险。",
+    },
+    "c_tirz_001": {
+        "claim": "接近手术级减重",
+        "evidence": "72 周减重幅度强，但长期维持和停药反弹仍关键。",
+        "clinical": "患者可感知的强疗效，需同步看合并症改善。",
+        "investment": "需求信号强，估值不能只看短期减重百分比。",
+    },
+    "c_tirz_002": {
+        "claim": "改善糖代谢",
+        "evidence": "HbA1c 和体重改善证据强；长期疾病修饰仍需观察。",
+        "clinical": "使产品从减重扩展到慢病管理入口。",
+        "investment": "抬高商业天花板，也带来支付压力。",
+    },
+    "c_tirz_003": {
+        "claim": "适合长期泛化使用",
+        "evidence": "停药反弹明显，泛化使用受依从性和支付限制。",
+        "clinical": "适应症边界越宽，滥用和长期安全性问题越突出。",
+        "investment": "应分层商业化，高风险合并症人群更可信。",
+    },
+    "c_tirz_004": {
+        "claim": "扩展到 OSA 等并发症",
+        "evidence": "OSA 终点已有支持，但每个适应症需单独验证。",
+        "clinical": "适应症扩展不能无差别外推。",
+        "investment": "支持平台想象，但准入路径要逐项拆解。",
+    },
+}
+
 MEMO_FILES = {
     "spine_robotics": DOCS_DIR / "memos" / "spine_navigation_robotics.md",
     "vertebral_augmentation": DOCS_DIR / "memos" / "vertebral_augmentation.md",
@@ -68,6 +143,12 @@ def load_bench_cases() -> pd.DataFrame:
 def load_model_eval_cases() -> list[dict]:
     path = DATA_DIR / "model_eval_samples.json"
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_imagination_spaces() -> dict[str, dict]:
+    path = DATA_DIR / "imagination_spaces.json"
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    return {row["product_id"]: row for row in rows}
 
 
 def read_memo(product_id: str) -> str:
@@ -148,9 +229,30 @@ def render_product_list(products: pd.DataFrame) -> None:
     st.dataframe(display, width="stretch", hide_index=True)
 
 
+def render_project_intro() -> None:
+    st.markdown(
+        "医疗科技证据尽调工具：把 **厂家宣传 vs 证据结论**、GRADE-lite outcome、安全风险、商业采用和 AI 模型评测放在同一工作流。"
+    )
+    with st.expander("MVP 边界与项目说明", expanded=False):
+        st.warning(
+            "当前为 MVP：已用器械/手术技术与创新药卡片打通证据抽取、Outcome 评级、商业采用和投资 memo 工作流。"
+            "所有结论尚需全文复核，不构成医疗建议、投资建议或正式循证医学评价。"
+        )
+        st.info(
+            "第三张 Evidence Card 已新增：替尔泊肽 / GLP-1-GIP 双受体激动剂。它用于展示本项目可从医疗器械扩展到创新药，"
+            "并评估疗效证据、患者价值、商业化和政策支付风险。"
+        )
+
+
+def render_project_imagination(space: dict | None, mobile_mode: bool = False) -> None:
+    if not space:
+        return
+
+    st.markdown(space["one_liner"])
+
+
 def render_claim_comparison(claims: pd.DataFrame) -> None:
     st.subheader("厂家宣传 vs 证据结论")
-    st.caption("MVP 阶段使用常见商业叙事作为“宣传侧”，证据侧为待人工复核的结构化判断。")
 
     view = st.segmented_control(
         "视角",
@@ -159,29 +261,53 @@ def render_claim_comparison(claims: pd.DataFrame) -> None:
         label_visibility="collapsed",
     )
 
-    for _, row in claims.iterrows():
-        st.markdown("---")
-        render_support_status(row["support_status"])
+    for idx, (_, row) in enumerate(claims.iterrows(), start=1):
+        brief = CLAIM_BRIEFS.get(row["claim_id"], {})
+        claim_text = brief.get("claim", row["claim_text"])
+        evidence_text = brief.get("evidence", row["evidence_conclusion"])
+        clinical_text = brief.get("clinical", row["clinical_judgement"])
+        investment_text = brief.get("investment", row["investment_implication"])
 
-        if view == "左右对比":
-            left, right = st.columns(2, gap="large")
-            with left:
-                with st.container(border=True):
-                    st.caption("厂家/项目方常见叙事")
-                    st.write(row["claim_text"])
-            with right:
-                with st.container(border=True):
+        with st.container(border=True):
+            title_col, status_col = st.columns([0.78, 0.22])
+            with title_col:
+                st.markdown(f"**证据落差 {idx}：{claim_text}**")
+            with status_col:
+                render_support_status(row["support_status"])
+
+            if view == "左右对比":
+                left, right = st.columns([0.95, 1.25], gap="large")
+                with left:
+                    st.caption("厂家宣传")
+                    st.markdown(claim_text)
+                with right:
                     st.caption("证据结论")
-                    st.write(row["evidence_conclusion"])
-            st.markdown(f"**临床判断：** {row['clinical_judgement']}")
-            st.markdown(f"**投资含义：** {row['investment_implication']}")
-        elif view == "只看宣传":
-            st.info(row["claim_text"])
-        elif view == "只看证据":
-            st.success(row["evidence_conclusion"])
-            st.markdown(f"**临床判断：** {row['clinical_judgement']}")
-        else:
-            st.markdown(f"**投资含义：** {row['investment_implication']}")
+                    st.markdown(evidence_text)
+
+                clinical_col, invest_col = st.columns(2, gap="large")
+                with clinical_col:
+                    st.caption("临床判断")
+                    st.markdown(clinical_text)
+                with invest_col:
+                    st.caption("投资含义")
+                    st.markdown(investment_text)
+            elif view == "只看宣传":
+                st.caption("厂家宣传")
+                st.markdown(claim_text)
+            elif view == "只看证据":
+                st.caption("证据结论")
+                st.markdown(evidence_text)
+                st.caption("临床判断")
+                st.markdown(clinical_text)
+            else:
+                st.caption("投资含义")
+                st.markdown(investment_text)
+
+            with st.expander("完整证据与判断", expanded=False):
+                st.markdown(f"**厂家宣传：** {row['claim_text']}")
+                st.markdown(f"**证据结论：** {row['evidence_conclusion']}")
+                st.markdown(f"**临床判断：** {row['clinical_judgement']}")
+                st.markdown(f"**投资含义：** {row['investment_implication']}")
 
 
 def render_outcomes(outcomes: pd.DataFrame, key_metrics: pd.DataFrame) -> None:
@@ -274,19 +400,56 @@ def render_safety(adverse_events: pd.DataFrame) -> None:
         return
 
     row = adverse_events.iloc[0]
-    c1, c2, c3 = st.columns(3)
+    has_total = "total_reports" in adverse_events.columns and pd.notna(row.get("total_reports"))
+    metric_cols = st.columns(4 if has_total else 3)
+    col_offset = 0
+    if has_total:
+        total_reports = row["total_reports"]
+        if isinstance(total_reports, float) and total_reports.is_integer():
+            total_reports = int(total_reports)
+        metric_cols[0].metric("总报告数", total_reports)
+        col_offset = 1
+
     if "signal_1_label" in adverse_events.columns and pd.notna(row.get("signal_1_label")):
-        c1.metric(row["signal_1_label"], row["signal_1_value"])
-        c2.metric(row["signal_2_label"], row["signal_2_value"])
-        c3.metric(row["signal_3_label"], row["signal_3_value"])
+        metric_cols[col_offset].metric(row["signal_1_label"], row["signal_1_value"])
+        metric_cols[col_offset + 1].metric(row["signal_2_label"], row["signal_2_value"])
+        metric_cols[col_offset + 2].metric(row["signal_3_label"], row["signal_3_value"])
     else:
-        c1.metric("故障报告", int(row["malfunction_count"]))
-        c2.metric("伤害报告", int(row["injury_count"]))
-        c3.metric("死亡报告", int(row["death_count"]))
+        metric_cols[col_offset].metric("故障报告", int(row["malfunction_count"]))
+        metric_cols[col_offset + 1].metric("伤害报告", int(row["injury_count"]))
+        metric_cols[col_offset + 2].metric("死亡报告", int(row["death_count"]))
 
     st.markdown(f"**主要风险模式：** {row['common_failure_modes']}")
     st.warning(row["limitation_note"])
-    st.caption("当前为开发样例。器械卡后续按产品名、厂家名、product code 复核 MAUDE；药品卡后续按标签、RCT 和药物警戒资料复核。")
+
+    meta_items = []
+    for label, column in [
+        ("来源", "source"),
+        ("时间范围", "date_range"),
+        ("最近复核", "last_updated"),
+        ("复核状态", "review_status"),
+    ]:
+        if column in adverse_events.columns and pd.notna(row.get(column)):
+            meta_items.append(f"{label}：{row[column]}")
+    if meta_items:
+        st.caption(" | ".join(meta_items))
+
+    detail_columns = [
+        "search_strategy",
+        "top_brand_terms",
+        "product_codes",
+        "source_url",
+    ]
+    if any(column in adverse_events.columns and pd.notna(row.get(column)) for column in detail_columns):
+        with st.expander("查看安全信号查询口径", expanded=False):
+            if "search_strategy" in adverse_events.columns and pd.notna(row.get("search_strategy")):
+                st.markdown(f"**查询式：** `{row['search_strategy']}`")
+            if "top_brand_terms" in adverse_events.columns and pd.notna(row.get("top_brand_terms")):
+                st.markdown(f"**主要匹配品牌名：** {row['top_brand_terms']}")
+            if "product_codes" in adverse_events.columns and pd.notna(row.get("product_codes")):
+                st.markdown(f"**主要 product code：** {row['product_codes']}")
+            if "source_url" in adverse_events.columns and pd.notna(row.get("source_url")):
+                st.markdown(f"[打开来源查询]({row['source_url']})")
 
 
 def render_adoption(adoption: pd.DataFrame, policy: pd.DataFrame) -> None:
@@ -831,30 +994,21 @@ def main() -> None:
     adoption_factors = load_csv("adoption_factors.csv")
     policy_signals = load_csv("policy_signals.csv")
     key_metrics = load_csv("key_metrics.csv")
+    imagination_spaces = load_imagination_spaces()
 
     st.title("MedTech Evidence Radar")
-    st.markdown(
-        "一个面向医疗科技产品的可交互证据尽调工具：用 **厂家宣传 vs 证据结论** "
-        "展示临床证据、GRADE-lite、MAUDE 风险信号和 VC 判断。"
-    )
-    st.warning(
-        "当前为 MVP：已用器械/手术技术与创新药卡片打通证据抽取、Outcome 评级、商业采用和投资 memo 工作流。"
-        "所有结论尚需全文复核，不构成医疗建议、投资建议或正式循证医学评价。"
-    )
-    st.info(
-        "第三张 Evidence Card 已新增：替尔泊肽 / GLP-1-GIP 双受体激动剂。它用于展示本项目可从医疗器械扩展到创新药，"
-        "并评估疗效证据、患者价值、商业化和政策支付风险。"
-    )
-    view_mode = st.segmented_control(
-        "浏览模式",
-        ["桌面模式", "移动端阅读模式"],
-        default="桌面模式",
-        help="手机浏览时建议选择移动端阅读模式：减少宽表和双栏，改为分段卡片式阅读。",
-    )
-    mobile_mode = view_mode == "移动端阅读模式"
+    render_project_intro()
 
     with st.sidebar:
         st.header("筛选")
+        view_mode = st.segmented_control(
+            "浏览模式",
+            ["桌面模式", "移动端阅读模式"],
+            default="桌面模式",
+            help="手机浏览时建议选择移动端阅读模式：减少宽表和双栏，改为分段卡片式阅读。",
+        )
+        mobile_mode = view_mode == "移动端阅读模式"
+
         domains = sorted(products["domain"].dropna().unique())
         techs = sorted(products["technology_type"].dropna().unique())
         selected_domains = st.multiselect("领域", domains, default=domains)
@@ -883,10 +1037,7 @@ def main() -> None:
         st.markdown("**MVP 方法学**")
         st.markdown("- GRADE-lite\n- RoB2-lite\n- 非 RCT 暂做局限性摘要")
 
-    if mobile_mode:
-        with st.expander("产品/技术列表", expanded=False):
-            render_product_list(filtered)
-    else:
+    with st.expander("产品/技术列表", expanded=False):
         render_product_list(filtered)
 
     product = filtered[filtered["name"] == product_name].iloc[0]
@@ -902,25 +1053,25 @@ def main() -> None:
     product_key_metrics = key_metrics[key_metrics["product_id"] == product_id]
 
     st.header(product["name"])
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("领域", product["domain"])
-    c2.metric("技术类型", product["technology_type"])
-    c3.metric("证据等级", product["overall_evidence_grade"])
-    c4.metric("投资判断", product["investment_view"])
-    st.markdown(f"**一句话摘要：** {product['summary']}")
-    st.markdown(f"**目标读者：** {product['target_reader']}  |  **使用场景：** {product['clinical_use_case']}")
-    st.caption(grade_badge(product["review_status"]))
-    render_adoption_summary(product_adoption)
+    render_project_imagination(imagination_spaces.get(product_id), mobile_mode=mobile_mode)
+    render_claim_comparison(product_claims)
+
+    with st.expander("项目摘要与评分", expanded=False):
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("领域", product["domain"])
+        c2.metric("技术类型", product["technology_type"])
+        c3.metric("证据等级", product["overall_evidence_grade"])
+        c4.metric("投资判断", product["investment_view"])
+        st.markdown(f"**一句话摘要：** {product['summary']}")
+        st.markdown(f"**使用场景：** {product['clinical_use_case']}")
+        st.caption(grade_badge(product["review_status"]))
 
     tab_labels = (
-        ["01落差", "02结局", "03风险", "04采用", "05Memo", "06证据", "07AI测评"]
+        ["02结局", "03风险", "04采用", "05Memo", "06证据", "07AI测评"]
         if mobile_mode
-        else ["01 证据落差", "02 Outcome", "03 安全风险", "04 商业采用", "05 投资 memo", "06 证据底稿", "07 AI 模型评测"]
+        else ["02 Outcome", "03 安全风险", "04 商业采用", "05 投资 memo", "06 证据底稿", "07 AI 模型评测"]
     )
-    tab_compare, tab_outcomes, tab_safety, tab_adoption, tab_memo, tab_sources, tab_bench = st.tabs(tab_labels)
-
-    with tab_compare:
-        render_claim_comparison(product_claims)
+    tab_outcomes, tab_safety, tab_adoption, tab_memo, tab_sources, tab_bench = st.tabs(tab_labels)
 
     with tab_outcomes:
         render_outcomes(product_outcomes, product_key_metrics)
