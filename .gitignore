@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.streamlit/
+.pytest_cache/
+data/raw/
+data/processed/
+项目详细计划.md
+.env
+secrets.toml
+*.log

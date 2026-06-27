@@ -1,0 +1,4 @@
+event_group_id,product_id,source,malfunction_count,injury_count,death_count,common_failure_modes,limitation_note,last_updated,signal_1_label,signal_1_value,signal_2_label,signal_2_value,signal_3_label,signal_3_value
+ae_spine_001,spine_robotics,MAUDE 待匹配,23,5,0,"注册失败;设备故障;追踪丢失;术中转徒手操作","开发样例计数，需用 openFDA/MAUDE 按具体产品名和 product code 复核；MAUDE 为被动监测，不能计算真实发生率或单独证明因果。",2026-06-27,故障报告,23,伤害报告,5,死亡报告,0
+ae_vert_001,vertebral_augmentation,MAUDE 待匹配,18,7,1,"骨水泥渗漏;器械堵塞;疼痛加重;肺栓塞疑似报告","开发样例计数，需用 openFDA/MAUDE 按具体材料/器械名称复核；报告可能重复、遗漏或叙述不完整。",2026-06-27,故障报告,18,伤害报告,7,死亡报告,1
+ae_tirz_001,tirzepatide_metabolic,药品标签/RCT 安全性摘要,0,0,0,"胃肠道不良反应常见，包括恶心、腹泻、呕吐、便秘；需关注低血糖风险、胰腺炎、胆囊疾病、急性肾损伤、严重胃肠道疾病和甲状腺C细胞肿瘤警示。","药品安全信号来自标签和 RCT 摘要层面，不能替代逐项 AE 表、上市后药物警戒或个体化用药评估；MVP 暂不量化罕见长期风险。",2026-06-27,常见 AE,胃肠道为主,标签警示,甲状腺C细胞肿瘤,复核重点,停药率/长期安全

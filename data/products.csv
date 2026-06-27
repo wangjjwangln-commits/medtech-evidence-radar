@@ -1,0 +1,4 @@
+product_id,name,domain,technology_type,target_reader,clinical_use_case,overall_evidence_grade,investment_view,risk_signal,summary,review_status
+spine_robotics,脊柱导航/机器人技术路线,脊柱,AI/机器人,医疗AI招聘方,术前规划、术中导航、机器人辅助置钉,中,Diligence,中,"真实证据初步支持置钉精度提升，术者辐射可能下降；但手术时间、神经损伤/再手术、PROMs 和设备故障处理仍需进一步尽调。",初步证据抽取-待全文复核
+vertebral_augmentation,椎体强化相关技术路线,脊柱,非AI器械/耗材,VC合伙人,骨质疏松性椎体压缩骨折疼痛控制与结构稳定,低到中,Watch,中,"真实证据显示获益高度依赖人群选择、症状时间窗和对照方式；急性重痛人群可能受益，但 sham 对照研究不支持常规泛化使用。",初步证据抽取-待全文复核
+tirzepatide_metabolic,替尔泊肽/GLP-1-GIP 双受体激动剂,代谢/创新药,创新药,VC合伙人/创新药BD,肥胖与2型糖尿病相关代谢风险管理,中到高,Diligence,中,"RCT 证据显示显著减重和代谢改善，且适应症正在扩展；但长期停药反弹、胃肠道耐受性、心血管硬终点、支付准入和同类竞争仍是关键尽调问题。",初步证据抽取-待全文复核

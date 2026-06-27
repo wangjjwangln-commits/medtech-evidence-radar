@@ -1,0 +1,17 @@
+metric_id,product_id,metric_label,value_text,comparison_text,interpretation,source_label,review_status
+km_spine_001,spine_robotics,TiRobot RCT 置钉 Grade A,"95.3% vs 86.1%","机器人 vs 徒手透视；234 例、1116 枚螺钉","影像学精度提升明确，但仍需证明能否转化为神经损伤、翻修或 PROMs 改善。","PMID:30738398 / NCT02890043",摘要抽取-待全文复核
+km_spine_002,spine_robotics,骨质疏松腰椎 RCT 精度,"98.5% vs 91.6%","机器人 vs 徒手；80 例、427 枚螺钉","复杂骨质条件下精度优势更有临床吸引力，但样本量较小。","PMID:30790729",摘要抽取-待全文复核
+km_spine_003,spine_robotics,反例 RCT 精度,"85% vs 93%","老一代 SpineAssist vs 徒手；60 例、298 枚螺钉","提示不能把机器人视为同质技术，系统代际、注册和工作流会改变效果。","PMID:22310097",摘要抽取-待全文复核
+km_spine_004,spine_robotics,RCT meta-analysis 规模,"9 RCTs / 696 patients","机器人 vs 徒手","汇总证据支持精度、辐射和小关节侵犯方向，但 VAS/ODI/住院相当，手术时间更长。","PMID:31404053",摘要抽取-待全文复核
+km_spine_005,spine_robotics,硬安全终点证据规模,"12 RCTs / 892 patients / 4046 screws","机器人/导航 vs 透视徒手","主要并发症有利信号，但神经根损伤和返手术室翻修未显示明确差异。","PMID:36273761",摘要抽取-待全文复核
+km_vert_001,vertebral_augmentation,Buchbinder sham RCT 疼痛差异,"0.6 分","3 个月疼痛下降组间差异；95% CI -0.7 to 1.8","sham 对照下未显示有临床意义的常规疼痛获益。","PMID:19657121",摘要抽取-待全文复核
+km_vert_002,vertebral_augmentation,INVEST sham RCT 1 月差异,"RDQ 0.7；疼痛 0.7","RDQ 95% CI -1.3 to 2.8；疼痛 95% CI -0.3 to 1.7","两组均快速改善，但椎体成形未显著优于模拟操作。","PMID:19657122 / NCT00068822",摘要抽取-待全文复核
+km_vert_003,vertebral_augmentation,VAPOUR 急性重痛反应率,"44% vs 21%","14 天 NRS <4；椎体成形 vs sham；120 例","急性、重痛、窄人群中存在更可信的短期疼痛获益。","PMID:27544377 / NCT01482793",摘要抽取-待全文复核
+km_vert_004,vertebral_augmentation,FREE 后凸成形功能改善,"7.2 vs 2.0 分","1 月 SF-36 PCS 改善；组间差 5.2 分，95% CI 2.9-7.4","相对非手术治疗有短期功能改善，但开放标签设计会放大期望效应。","PMID:19246088 / NCT00211211",摘要抽取-待全文复核
+km_vert_005,vertebral_augmentation,邻近骨折 RCT 网络 meta-analysis,"23 RCTs / 2838 patients","椎体成形/后凸成形 vs 自然病程/对照","未显示相对自然病程增加邻近骨折风险，但也不能证明能降低后续骨折。","PMID:38811388",摘要抽取-待全文复核
+km_tirz_001,tirzepatide_metabolic,SURMOUNT-1 体重下降,"15.0% / 19.5% / 20.9% vs 3.1%","5/10/15 mg 替尔泊肽 vs placebo；72 周","强疗效信号成立，但商业判断需扣除长期维持、价格和竞争风险。","PMID:35658024 / NCT04184622",摘要抽取-待全文复核
+km_tirz_002,tirzepatide_metabolic,SURMOUNT-1 ≥20% 减重,"30% / 50% / 57% vs 3.1%","5/10/15 mg 替尔泊肽 vs placebo","高比例深度减重解释了强患者偏好，但不等同于硬终点获益。","PMID:35658024 / NCT04184622",摘要抽取-待全文复核
+km_tirz_003,tirzepatide_metabolic,SURMOUNT-4 停药反弹,"-5.5% vs +14.0%","继续替尔泊肽 vs 停药/安慰剂；week 36-88","肥胖治疗更接近长期慢病管理，停药反弹是商业模型核心变量。","JAMA 2024 / SURMOUNT-4",摘要抽取-待全文复核
+km_tirz_004,tirzepatide_metabolic,SURPASS-2 HbA1c 下降,"-2.01% / -2.24% / -2.30%","5/10/15 mg 替尔泊肽；40 周","糖代谢改善强化其慢病管理价值，不只是美容减重。","PMID:34170647 / NCT03987919",摘要抽取-待全文复核
+km_tirz_005,tirzepatide_metabolic,SURMOUNT-OSA AHI 改善,"-29.3 vs -5.5 events/hour","试验 2；替尔泊肽 vs placebo；52 周","适应症扩展到 OSA 增强医学必要性，但仍需评估支付路径和患者获益终点。","PMID:38912654 / SURMOUNT-OSA",摘要抽取-待全文复核
+km_tirz_006,tirzepatide_metabolic,标签常见 AE,"恶心最高 29%；腹泻最高 23%；呕吐最高 13%","Zepbound 5/10/15 mg 合并标签数据 vs placebo","胃肠道耐受性和停药率会直接影响真实世界留存。","FDA Zepbound label / Lilly HCP safety table",标签摘要-待定期复核
