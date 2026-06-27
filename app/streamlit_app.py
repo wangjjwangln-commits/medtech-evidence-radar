@@ -63,6 +63,11 @@ def load_bench_cases() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def load_model_eval_cases() -> list[dict]:
+    path = DATA_DIR / "model_eval_samples.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def read_memo(product_id: str) -> str:
     path = MEMO_FILES.get(product_id)
     if not path or not path.exists():
@@ -416,10 +421,165 @@ def render_sources(studies: pd.DataFrame) -> None:
     )
 
 
+MODEL_VERDICT_COLORS = {
+    "优秀": "green",
+    "良好": "blue",
+    "需复核": "orange",
+    "高风险": "red",
+}
+
+
+def weighted_model_score(model_answer: dict, dimensions: list[dict]) -> float:
+    scores = model_answer["scores"]
+    weighted = 0.0
+    for dimension in dimensions:
+        raw_score = float(scores.get(dimension["id"], 0))
+        weighted += raw_score / 5 * float(dimension["weight"])
+    return round(weighted, 1)
+
+
+def model_eval_summary(case: dict) -> pd.DataFrame:
+    dimensions = case["dimensions"]
+    rows = []
+    for answer in case["model_answers"]:
+        row = {
+            "模型": answer["model_name"],
+            "类型": answer["model_family"],
+            "总分": weighted_model_score(answer, dimensions),
+            "结论": answer["verdict"],
+            "主要扣分点": answer["key_issue"],
+        }
+        for dimension in dimensions:
+            row[dimension["label"]] = answer["scores"].get(dimension["id"], 0)
+        rows.append(row)
+    return pd.DataFrame(rows).sort_values("总分", ascending=False)
+
+
+def render_dimension_explainer(case: dict) -> None:
+    dimension_df = pd.DataFrame(case["dimensions"]).rename(
+        columns={
+            "label": "维度",
+            "weight": "权重",
+            "description": "解释",
+        }
+    )
+    st.dataframe(dimension_df[["维度", "权重", "解释"]], width="stretch", hide_index=True)
+
+
+def render_model_eval() -> None:
+    st.subheader("ClinEvidenceBench-Med：医学模型回答循证评测")
+    st.caption(
+        "MVP 先展示固定样例回答与人工评分框架；暂不调用实时 API。核心目的是证明：领域专家能把医学判断拆成可复核的数据标准。"
+    )
+
+    cases = load_model_eval_cases()
+    case_titles = {case["title"]: case for case in cases}
+    selected_title = st.selectbox("选择评测案例", list(case_titles), label_visibility="collapsed")
+    case = case_titles[selected_title]
+
+    st.info(case["sample_status"])
+
+    prompt_col, standard_col = st.columns(2, gap="large")
+    with prompt_col:
+        with st.container(border=True):
+            st.markdown("#### 测试问题")
+            st.markdown(f"**领域：** {case['domain']}")
+            st.markdown(f"**任务类型：** {case['task_type']}")
+            st.markdown(f"**目标场景：** {case['user_role']}")
+            st.write(case["prompt"])
+    with standard_col:
+        with st.container(border=True):
+            st.markdown("#### 参考答案骨架")
+            st.write(case["reference_answer"])
+
+    with st.expander("理想回答必须覆盖的要点", expanded=False):
+        for point in case["must_have_points"]:
+            st.markdown(f"- {point}")
+        st.markdown("**高风险错误：**")
+        for red_flag in case["red_flags"]:
+            st.markdown(f"- {red_flag}")
+
+    summary = model_eval_summary(case)
+    st.markdown("### 模型横评总览")
+    st.dataframe(summary, width="stretch", hide_index=True)
+
+    fig = px.bar(
+        summary,
+        x="模型",
+        y="总分",
+        color="结论",
+        text="总分",
+        hover_data=["类型", "主要扣分点"],
+        color_discrete_map={
+            "优秀": "#1f7a4d",
+            "良好": "#2f6fed",
+            "需复核": "#c77d00",
+            "高风险": "#b42318",
+        },
+        labels={"总分": "加权总分（0-100）"},
+    )
+    fig.update_layout(height=360, yaxis_range=[0, 100], margin=dict(l=16, r=16, t=24, b=48))
+    st.plotly_chart(fig, width="stretch")
+
+    model_names = summary["模型"].tolist()
+    selected_model = st.selectbox("查看单个模型回答", model_names)
+    model_answer = next(answer for answer in case["model_answers"] if answer["model_name"] == selected_model)
+    total_score = weighted_model_score(model_answer, case["dimensions"])
+
+    st.markdown("### 单模型详评")
+    m1, m2, m3 = st.columns(3)
+    m1.metric("模型", model_answer["model_name"])
+    m2.metric("总分", f"{total_score}/100")
+    m3.metric("评估结论", model_answer["verdict"])
+    st.badge(
+        model_answer["verdict"],
+        color=MODEL_VERDICT_COLORS.get(model_answer["verdict"], "gray"),
+    )
+
+    score_rows = []
+    for dimension in case["dimensions"]:
+        score_rows.append(
+            {
+                "维度": dimension["label"],
+                "得分": model_answer["scores"].get(dimension["id"], 0),
+                "权重": dimension["weight"],
+                "解释": dimension["description"],
+            }
+        )
+    score_df = pd.DataFrame(score_rows)
+    score_fig = px.bar(
+        score_df,
+        x="维度",
+        y="得分",
+        text="得分",
+        hover_data=["权重", "解释"],
+        labels={"得分": "单项得分（1-5）"},
+        color="得分",
+        color_continuous_scale=["#b42318", "#c77d00", "#2f6fed", "#1f7a4d"],
+        range_color=[1, 5],
+    )
+    score_fig.update_layout(height=330, yaxis_range=[0, 5.4], margin=dict(l=16, r=16, t=24, b=88))
+    st.plotly_chart(score_fig, width="stretch")
+
+    answer_col, review_col = st.columns(2, gap="large")
+    with answer_col:
+        with st.container(border=True):
+            st.markdown("#### 模型回答样例")
+            st.write(model_answer["answer"])
+    with review_col:
+        with st.container(border=True):
+            st.markdown("#### 临床复核意见")
+            st.markdown(f"**主要扣分点：** {model_answer['key_issue']}")
+            st.markdown(f"**临床判断：** {model_answer['clinical_review']}")
+
+    with st.expander("评分维度说明", expanded=False):
+        render_dimension_explainer(case)
+
+
 def render_bench_cases() -> None:
-    st.subheader("ClinEvidenceBench-Med MVP 样例")
+    st.markdown("### Benchmark 题库附录")
     bench = load_bench_cases()
-    st.caption("MVP 只放 5-10 个测试样例，证明医学 AI 评测框架存在；暂不做完整模型横评。")
+    st.caption("这些是可继续扩展的医学 AI 测试题；当前页面的上半部分先用一个旗舰案例展示评分闭环。")
     for _, row in bench.iterrows():
         with st.expander(f"{row['case_id']}｜{row['domain']}｜{row['task_type']}"):
             st.markdown(f"**Prompt**：{row['prompt']}")
@@ -513,7 +673,7 @@ def main() -> None:
     render_adoption_summary(product_adoption)
 
     tab_compare, tab_outcomes, tab_safety, tab_adoption, tab_memo, tab_sources, tab_bench = st.tabs(
-        ["01 证据落差", "02 Outcome", "03 安全风险", "04 商业采用", "05 投资 memo", "06 证据底稿", "07 AI 评测"]
+        ["01 证据落差", "02 Outcome", "03 安全风险", "04 商业采用", "05 投资 memo", "06 证据底稿", "07 AI 模型评测"]
     )
 
     with tab_compare:
@@ -535,7 +695,9 @@ def main() -> None:
         render_sources(product_studies)
 
     with tab_bench:
-        render_bench_cases()
+        render_model_eval()
+        with st.expander("查看原始 benchmark 题库", expanded=False):
+            render_bench_cases()
 
     st.divider()
     st.caption("Contact: wangjjwangln@gmail.com")
