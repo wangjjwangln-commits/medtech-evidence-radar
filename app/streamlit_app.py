@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import hashlib
 import json
+from datetime import date
 from pathlib import Path
 
 import pandas as pd
@@ -462,6 +464,20 @@ def weighted_model_score(model_answer: dict, dimensions: list[dict]) -> float:
     return round(weighted, 1)
 
 
+def verdict_from_score(total_score: float) -> str:
+    if total_score >= 90:
+        return "优秀"
+    if total_score >= 75:
+        return "良好"
+    if total_score >= 60:
+        return "需复核"
+    return "高风险"
+
+
+def answer_fingerprint(answer: str) -> str:
+    return hashlib.sha256(answer.strip().encode("utf-8")).hexdigest() if answer.strip() else ""
+
+
 def model_eval_summary(case: dict) -> pd.DataFrame:
     dimensions = case["dimensions"]
     rows = []
@@ -579,6 +595,121 @@ def render_single_model_detail(case: dict, summary: pd.DataFrame, mobile_mode: b
                 st.markdown(f"**临床判断：** {model_answer['clinical_review']}")
 
 
+def render_real_eval_capture(case: dict, mobile_mode: bool = False) -> None:
+    st.markdown("### 真实测评采集台")
+    st.caption(
+        "这里不会把数据写入服务器；它会把你粘贴的原始回答、模型信息、评分和复核意见整理成一条可下载 JSON 记录。"
+    )
+
+    with st.container(border=True):
+        st.markdown("#### 固定测试问题")
+        st.write(case["prompt"])
+        st.caption("建议所有模型使用同一 prompt、同一系统提示和同一联网设置。")
+
+    meta_cols = st.columns(2 if mobile_mode else 4)
+    model_label = meta_cols[0].text_input("模型名称", value="GPT / Claude / DeepSeek", key=f"{case['case_id']}_real_model")
+    model_version = meta_cols[1].text_input("模型版本", value="", placeholder="如 GPT-4.1 / Claude Sonnet 4 / DeepSeek-R1", key=f"{case['case_id']}_real_version")
+    if mobile_mode:
+        meta_cols = st.columns(2)
+    eval_date = meta_cols[0].date_input("测评日期", value=date.today(), key=f"{case['case_id']}_real_date")
+    internet_mode = meta_cols[1].selectbox(
+        "联网状态",
+        ["未联网", "联网/浏览", "不确定"],
+        key=f"{case['case_id']}_real_internet",
+    )
+
+    param_cols = st.columns(2)
+    temperature = param_cols[0].number_input(
+        "Temperature",
+        min_value=0.0,
+        max_value=2.0,
+        value=0.0,
+        step=0.1,
+        key=f"{case['case_id']}_real_temp",
+    )
+    reviewer = param_cols[1].text_input("评分人", value="王君杰 / 临床复核", key=f"{case['case_id']}_real_reviewer")
+
+    raw_answer = st.text_area(
+        "粘贴模型原始回答",
+        height=220 if mobile_mode else 260,
+        placeholder="请完整粘贴模型原始输出。不要先改写，否则证据链会变弱。",
+        key=f"{case['case_id']}_real_answer",
+    )
+
+    st.markdown("#### 六维评分")
+    score_cols = st.columns(1 if mobile_mode else 3)
+    scores = {}
+    for idx, dimension in enumerate(case["dimensions"]):
+        col = score_cols[idx % len(score_cols)]
+        scores[dimension["id"]] = col.slider(
+            f"{dimension['label']}（{dimension['weight']}%）",
+            min_value=1,
+            max_value=5,
+            value=3,
+            help=dimension["description"],
+            key=f"{case['case_id']}_{dimension['id']}_real_score",
+        )
+
+    total_score = weighted_model_score({"scores": scores}, case["dimensions"])
+    verdict = verdict_from_score(total_score)
+    fingerprint = answer_fingerprint(raw_answer)
+
+    result_cols = st.columns(3)
+    result_cols[0].metric("加权总分", f"{total_score}/100")
+    result_cols[1].metric("自动结论", verdict)
+    result_cols[2].metric("回答指纹", fingerprint[:10] if fingerprint else "待粘贴")
+
+    key_issue = st.text_area(
+        "主要扣分点",
+        height=90,
+        placeholder="例如：把置钉精度外推为神经损伤下降；未提真实世界安全事件。",
+        key=f"{case['case_id']}_real_key_issue",
+    )
+    clinical_review = st.text_area(
+        "临床复核意见",
+        height=110,
+        placeholder="用临床/循证语言解释为什么这样评分，以及该回答适合/不适合什么场景。",
+        key=f"{case['case_id']}_real_review",
+    )
+
+    record = {
+        "schema_version": "real_eval_v1",
+        "case_id": case["case_id"],
+        "case_title": case["title"],
+        "task_type": case["task_type"],
+        "prompt": case["prompt"],
+        "model_label": model_label,
+        "model_version": model_version,
+        "eval_date": eval_date.isoformat(),
+        "internet_mode": internet_mode,
+        "temperature": temperature,
+        "capture_mode": "manual_paste",
+        "raw_answer": raw_answer,
+        "answer_sha256": fingerprint,
+        "scores": scores,
+        "weighted_total": total_score,
+        "verdict": verdict,
+        "key_issue": key_issue,
+        "clinical_review": clinical_review,
+        "reviewer": reviewer,
+    }
+    record_json = json.dumps(record, ensure_ascii=False, indent=2)
+    file_safe_model = "".join(ch if ch.isalnum() else "_" for ch in model_label.strip())[:36] or "model"
+
+    if not raw_answer.strip():
+        st.warning("粘贴原始回答后，才建议下载 JSON 记录。")
+    st.download_button(
+        "下载真实测评 JSON 记录",
+        data=record_json,
+        file_name=f"real_eval_{case['case_id']}_{file_safe_model}_{eval_date.isoformat()}.json",
+        mime="application/json",
+        disabled=not raw_answer.strip(),
+        width="stretch",
+    )
+    with st.expander("预览 JSON 记录", expanded=False):
+        st.code(record_json, language="json")
+
+
 def render_model_eval(mobile_mode: bool = False) -> None:
     st.subheader("ClinEvidenceBench-Med：医学模型回答循证评测")
     st.warning(
@@ -597,7 +728,7 @@ def render_model_eval(mobile_mode: bool = False) -> None:
     if mobile_mode:
         section = st.segmented_control(
             "移动端浏览",
-            ["总览", "单模型", "评分标准"],
+            ["总览", "单模型", "评分标准", "真实采集"],
             default="总览",
         )
         with st.expander("测试问题与参考答案", expanded=section == "总览"):
@@ -668,6 +799,10 @@ def render_model_eval(mobile_mode: bool = False) -> None:
     if not mobile_mode or section == "评分标准":
         st.markdown("### 评分维度说明")
         render_dimension_explainer(case)
+
+    if not mobile_mode or section == "真实采集":
+        st.divider()
+        render_real_eval_capture(case, mobile_mode=mobile_mode)
 
 
 def render_bench_cases() -> None:

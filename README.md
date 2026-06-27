@@ -57,6 +57,7 @@ streamlit run app/streamlit_app.py
 - 简化回本周期估算器
 - 短投资 memo
 - ClinEvidenceBench-Med 模型评测框架 MVP：1 个旗舰案例、5 个固定回答样例、6 个评分维度、总分可视化与临床复核意见
+- 真实测评采集台：粘贴模型原始回答、记录模型版本/联网状态/参数、按六维 rubric 打分，并导出可追溯 JSON 记录
 - 6 个 ClinEvidenceBench-Med benchmark 题库样例
 - 移动端阅读模式：缩短 tab 标签、折叠宽表、AI 测评改为分段卡片式阅读
 
