@@ -399,6 +399,64 @@ def render_css() -> None:
             border-color: rgba(128, 128, 128, 0.24);
             background: rgba(128, 128, 128, 0.08);
         }
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.7rem;
+            margin: 0.45rem 0 1rem 0;
+        }
+        .evidence-card {
+            border: 1px solid rgba(128, 128, 128, 0.22);
+            border-radius: 8px;
+            padding: 0.86rem 0.92rem;
+            background: var(--secondary-background-color, rgba(128, 128, 128, 0.08));
+            color: var(--text-color, inherit);
+        }
+        .evidence-topline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.48rem;
+        }
+        .evidence-category {
+            font-size: 0.76rem;
+            font-weight: 700;
+            opacity: 0.58;
+        }
+        .evidence-source {
+            font-weight: 700;
+            font-size: 0.96rem;
+            line-height: 1.35;
+            margin-bottom: 0.58rem;
+        }
+        .evidence-label {
+            font-size: 0.74rem;
+            font-weight: 700;
+            opacity: 0.56;
+            margin-top: 0.46rem;
+            margin-bottom: 0.12rem;
+        }
+        .evidence-text {
+            font-size: 0.88rem;
+            line-height: 1.5;
+            opacity: 0.86;
+        }
+        .evidence-card details {
+            margin-top: 0.56rem;
+            font-size: 0.84rem;
+            line-height: 1.48;
+        }
+        .evidence-card summary {
+            cursor: pointer;
+            font-weight: 700;
+            opacity: 0.68;
+        }
+        .evidence-link {
+            display: inline-block;
+            margin-top: 0.35rem;
+            font-size: 0.84rem;
+        }
         .quick-asks {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -444,7 +502,8 @@ def render_css() -> None:
                 font-size: 1.32rem;
             }
             .target-fact-grid,
-            .quick-asks {
+            .quick-asks,
+            .evidence-grid {
                 grid-template-columns: 1fr;
             }
             .fusion-row {
@@ -663,6 +722,7 @@ def render_source_coverage(target: dict) -> None:
     if not coverage:
         return
 
+    st.markdown("### 来源覆盖")
     for item in coverage:
         with st.container(border=True):
             left, right = st.columns([0.28, 0.72])
@@ -674,6 +734,42 @@ def render_source_coverage(target: dict) -> None:
                 st.markdown(f"**仍缺：** {item['what_it_cannot_prove']}")
                 if item.get("url"):
                     st.markdown(f"[打开来源]({item['url']})")
+
+
+def render_evidence_items(target: dict, mobile_mode: bool = False) -> None:
+    items = target.get("evidence_items", [])
+    if not items:
+        return
+
+    st.markdown("### 逐条公开证据")
+    html = ['<div class="evidence-grid">']
+    for item in items:
+        status = item.get("status", "")
+        link = item.get("url", "")
+        html.extend(
+            [
+                '<div class="evidence-card">',
+                '<div class="evidence-topline">',
+                f'<div class="evidence-category">{escape(item.get("category", ""))}</div>',
+                render_badge(status) if status else "",
+                "</div>",
+                f'<div class="evidence-source">{escape(item.get("source", ""))}</div>',
+                '<div class="evidence-label">支持什么</div>',
+                f'<div class="evidence-text">{escape(item.get("claim_supported", ""))}</div>',
+                '<div class="evidence-label">关键数字/事实</div>',
+                f'<div class="evidence-text">{escape(item.get("key_data", ""))}</div>',
+                '<div class="evidence-label">尽调用途</div>',
+                f'<div class="evidence-text">{escape(item.get("diligence_use", ""))}</div>',
+                "<details>",
+                "<summary>局限与来源</summary>",
+                f'<div class="evidence-text">{escape(item.get("limitation", "待复核"))}</div>',
+            ]
+        )
+        if link:
+            html.append(f'<a class="evidence-link" href="{escape(link)}" target="_blank">打开来源</a>')
+        html.extend(["</details>", "</div>"])
+    html.append("</div>")
+    st.markdown("".join(html), unsafe_allow_html=True)
 
 
 def render_target_diligence_home(target: dict, mobile_mode: bool = False) -> None:
@@ -762,8 +858,9 @@ def render_target_company_memo(target: dict) -> None:
     st.caption(target["reference_note"])
 
 
-def render_target_evidence_table(target: dict) -> None:
+def render_target_evidence_table(target: dict, mobile_mode: bool = False) -> None:
     st.subheader("公开证据表")
+    render_evidence_items(target, mobile_mode=mobile_mode)
     render_source_coverage(target)
 
     with st.expander("矩阵完整依据", expanded=False):
@@ -1838,7 +1935,7 @@ def main() -> None:
             st.markdown(read_memo(product_id))
 
         with tab_sources:
-            render_target_evidence_table(target_dossier)
+            render_target_evidence_table(target_dossier, mobile_mode=mobile_mode)
             render_sources(product_studies)
 
         with tab_bench:

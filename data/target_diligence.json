@@ -597,6 +597,108 @@
         "url": "https://www.nmpa.gov.cn/"
       }
     ],
+    "evidence_items": [
+      {
+        "category": "厂家业务",
+        "source": "凯利泰 2024 年报/公告入口",
+        "status": "部分公开",
+        "claim_supported": "公司在椎体强化相关耗材方向有真实业务基础，不是概念项目。",
+        "key_data": "2024 年度报告口径：椎体微创类收入约 27,617.75 万元，占公司营收约 28.05%；毛利率约 55.40%，同比下降，报告解释与脊柱类耗材政策影响有关。",
+        "diligence_use": "先确认赛道收入体量、利润韧性和集采/控费压力，再决定是否继续拆分产品线。",
+        "limitation": "年报口径仍是业务板块，不等于 PVP/PKP、骨水泥、球囊、工具包逐产品收入。",
+        "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300326&orgId=9900022227"
+      },
+      {
+        "category": "厂家业务",
+        "source": "凯利泰 2025 半年度报告",
+        "status": "部分公开",
+        "claim_supported": "公司整体经营仍在恢复，不能只凭行业需求判断单一椎体产品增长。",
+        "key_data": "2025 H1 营业收入约 54,609.66 万元，同比增长 14.75%；归母净利润约 4,380.89 万元，同比增长 44.88%；经营现金流净额约 4,513.28 万元，同比增长 38.68%。",
+        "diligence_use": "作为公司经营质量和现金流的背景证据；下一步必须追问椎体相关产品对增长的贡献。",
+        "limitation": "半年度报告通常不会完全拆出椎体强化各产品线，仍需公司材料和招采数据。",
+        "url": "https://epaper.stcn.com/pic/202508/26/33270c66ccd50f15d3b8efa301d74bba.pdf"
+      },
+      {
+        "category": "注册/产品",
+        "source": "凯利泰公告：无菌骨水泥推进器注册证",
+        "status": "公开支持",
+        "claim_supported": "凯利泰存在椎体强化配套器械注册证，可用于核对产品边界。",
+        "key_data": "注册证示例：沪械注准 20202040565；结构包含外套筒、活塞、手柄、输送管等；预期用途为椎体成形/后凸成形术中与骨水泥填充器配合，将骨水泥输送至椎体。",
+        "diligence_use": "把官网/销售话术落到具体注册证、型号和适应场景，防止把产品线讲成泛化平台。",
+        "limitation": "注册证证明可销售和用途边界，不能证明低渗漏、优效或商业质量。",
+        "url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESZ_STOCK/2020/2020-12/2020-12-23/6803797.PDF"
+      },
+      {
+        "category": "注册/产品",
+        "source": "凯利泰公告：无菌数显球囊扩充压力泵注册证",
+        "status": "公开支持",
+        "claim_supported": "凯利泰有后凸成形相关配套器械，适合继续核对 PKP 产品闭环。",
+        "key_data": "注册证示例：沪械注准 20212140193；预期用途为经皮椎体后凸成形术中与球囊导管配合使用，向球囊内注入造影剂使其膨胀。",
+        "diligence_use": "判断公司是否只是单一骨水泥耗材，还是拥有球囊、推注、工具包等一组产品。",
+        "limitation": "还需要逐项补全注册证有效期、型号、生产状态和各产品收入。",
+        "url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESZ_STOCK/2021/2021-4/2021-04-07/7020923.PDF"
+      },
+      {
+        "category": "临床证据",
+        "source": "Buchbinder et al., NEJM 2009：vertebroplasty vs sham",
+        "status": "证据不足",
+        "claim_supported": "椎体成形不能被泛化为所有疼痛性骨质疏松压缩骨折患者的常规强获益方案。",
+        "key_data": "多中心随机、双盲、sham 对照研究；结论为椎体成形相较模拟操作未带来显著有益效果。",
+        "diligence_use": "把厂家“快速止痛”宣传降级：必须追问患者选择、症状时间窗和责任椎体确认。",
+        "limitation": "该研究不等于否定所有窄人群获益，也不能直接评价凯利泰具体产品。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19657121/"
+      },
+      {
+        "category": "临床证据",
+        "source": "INVEST trial, NEJM 2009：vertebroplasty vs simulated procedure",
+        "status": "证据不足",
+        "claim_supported": "sham 对照证据提示常规椎体成形的疼痛和功能获益存在重要不确定性。",
+        "key_data": "131 例患者随机比较椎体成形与模拟操作；1 个月疼痛和功能改善差异未达到主要研究支持的确定结论。",
+        "diligence_use": "用于压制过度销售话术：投资 memo 中不能把销量直接等同临床必要性。",
+        "limitation": "样本量、纳入人群和交叉治疗会影响解释；需要与急性重痛研究分开看。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19657122/"
+      },
+      {
+        "category": "临床证据",
+        "source": "VAPOUR trial, Lancet 2016：急性重痛 OVCF",
+        "status": "部分支持",
+        "claim_supported": "在急性、重度疼痛、责任椎体明确的窄人群中，椎体成形可能有短期疼痛获益。",
+        "key_data": "120 例患者随机；14 天 NRS 疼痛评分低于 4 分的比例为 vertebroplasty 44% vs placebo 21%，组间差异 23 个百分点。",
+        "diligence_use": "把适应症从“大多数压缩骨折”收窄到急性重痛人群，形成更可信的销售和临床定位。",
+        "limitation": "仍是行业术式证据；不能证明凯利泰某一骨水泥或球囊产品优于竞品。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27544377/"
+      },
+      {
+        "category": "临床证据",
+        "source": "FREE trial, Lancet 2009：balloon kyphoplasty vs nonsurgical care",
+        "status": "部分支持",
+        "claim_supported": "后凸成形在部分急性椎体骨折患者中可改善短期功能和生活质量。",
+        "key_data": "300 例患者随机；1 个月 SF-36 PCS 改善 7.2 vs 2.0 分，组间差异约 5.2 分。",
+        "diligence_use": "支持“微创恢复快”作为窄人群卖点，但要标注开放标签和对照方式局限。",
+        "limitation": "非 sham 对照，期望效应可能放大；仍需本公司产品真实世界数据。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19246088/"
+      },
+      {
+        "category": "安全",
+        "source": "KAVIAR trial：balloon kyphoplasty vs vertebroplasty",
+        "status": "待复核",
+        "claim_supported": "不同术式/材料可能影响骨水泥外渗等过程安全指标，产品级台账很关键。",
+        "key_data": "KAVIAR 为后凸成形与椎体成形随机比较研究；公开摘要可用于追踪骨水泥外渗、再骨折和不良事件。",
+        "diligence_use": "要求公司提供渗漏率、严重并发症和再手术台账，并按骨水泥型号/黏度/术者经验分层。",
+        "limitation": "研究并非凯利泰产品；低频严重事件仍需更大真实世界样本。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=KAVIAR+kyphoplasty+vertebroplasty+trial"
+      },
+      {
+        "category": "政策/商业",
+        "source": "高值耗材控费/DRG-DIP 尽调口径",
+        "status": "尚待验证",
+        "claim_supported": "椎体强化投资质量由价格、单例经济账和医院使用意愿决定，不只由老龄化需求决定。",
+        "key_data": "年报毛利变化、招采价格、DRG/DIP 单病种结余和耗材占比应作为同一张底表追踪。",
+        "diligence_use": "下一轮尽调重点从“产品有没有”转向“价格韧性、毛利、医院结余和适应症合规”。",
+        "limitation": "当前 MVP 只纳入公开入口，尚未完成各省招采价格和医院端财务模型。",
+        "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300326&orgId=9900022227"
+      }
+    ],
     "source_notes": [
       {
         "label": "凯利泰公告入口",
@@ -869,6 +971,118 @@
         "status": "已纳入入口",
         "what_it_proves": "可跟踪进行中适应症和长期结局试验。",
         "what_it_cannot_prove": "登记信息不等于发表结果。",
+        "url": "https://clinicaltrials.gov/search?term=tirzepatide"
+      }
+    ],
+    "evidence_items": [
+      {
+        "category": "厂家财务",
+        "source": "Eli Lilly 2025 Form 10-K",
+        "status": "公开强信号",
+        "claim_supported": "Mounjaro/Zepbound 已经是礼来核心增长引擎，不是早期概念产品。",
+        "key_data": "2025 年 Lilly 总收入约 651.79 亿美元，同比增长 45%；Mounjaro 销售约 229.65 亿美元，同比增长 99%；Zepbound 销售约 135.42 亿美元，同比增长 175%；两者合计约占全年收入 56%。",
+        "diligence_use": "把投资问题从“产品是否成立”切换到“增长可持续性、净价、供应和竞品防守”。",
+        "limitation": "财报销售不等于真实世界长期留存，也不能拆出净价、折扣和支付方限制。",
+        "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm"
+      },
+      {
+        "category": "厂家财务",
+        "source": "Eli Lilly 2026 Q1 results",
+        "status": "公开强信号",
+        "claim_supported": "2026 年初 Mounjaro/Zepbound 仍保持高增长，但定价和供给变量必须跟踪。",
+        "key_data": "2026 Q1 官方业绩口径：Mounjaro 全球销售约 65.22 亿美元，同比增长约 113%；Zepbound 全球销售约 35.92 亿美元，同比增长约 128%。",
+        "diligence_use": "作为最新商业动量证据；同时追踪 realized price、渠道库存、供应和处方增长质量。",
+        "limitation": "季度数据波动大，不能替代分适应症、分支付方、分国家的长期 cohort。",
+        "url": "https://investor.lilly.com/news-releases/news-release-details/lilly-reports-first-quarter-2026-financial-results-and-updates"
+      },
+      {
+        "category": "监管/标签",
+        "source": "Zepbound US Prescribing Information",
+        "status": "公开支持",
+        "claim_supported": "Zepbound 的肥胖/体重管理和肥胖相关 OSA 场景已有标签基础。",
+        "key_data": "FDA 标签口径覆盖慢性体重管理，并包含伴肥胖成人中重度阻塞性睡眠呼吸暂停的适应症；标签同时列明甲状腺 C 细胞肿瘤黑框警示、禁忌证和常见胃肠道不良反应。",
+        "diligence_use": "用于核对合法宣传边界、安全警示和适应症扩展，不把研究结果说成超标签适应症。",
+        "limitation": "标签不证明支付覆盖、真实世界留存或相对竞品优势。",
+        "url": "https://pi.lilly.com/us/zepbound-uspi.pdf"
+      },
+      {
+        "category": "监管/标签",
+        "source": "FDA press announcement：Zepbound for OSA",
+        "status": "公开支持",
+        "claim_supported": "OSA 适应症让产品从单纯减重叙事进入肥胖相关疾病治疗叙事。",
+        "key_data": "FDA 于 2024-12-20 宣布批准 Zepbound 用于伴肥胖成人中重度阻塞性睡眠呼吸暂停，是该适应症首个获批药物。",
+        "diligence_use": "提高医学必要性和支付讨论权重，但仍要拆 CPAP 背景、OSA 专科处方路径和预算冲击。",
+        "limitation": "OSA 获批不能自动外推到所有肥胖相关并发症。",
+        "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-medication-obstructive-sleep-apnea"
+      },
+      {
+        "category": "临床证据",
+        "source": "SURMOUNT-1, NEJM 2022",
+        "status": "公开强信号",
+        "claim_supported": "替尔泊肽在肥胖/超重成人中具有强且剂量相关的减重疗效。",
+        "key_data": "72 周平均体重下降：tirzepatide 5/10/15 mg 分别约 15.0%/19.5%/20.9%，安慰剂约 3.1%；达到至少 20% 减重者约 30%/50%/57% vs 3%。",
+        "diligence_use": "支持“强产品需求”和患者可感知价值，但不能直接等同减重手术或长期硬终点获益。",
+        "limitation": "RCT 人群、依从性和随访环境优于真实世界；长期停药和支付限制需另行评价。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35658024/"
+      },
+      {
+        "category": "临床证据",
+        "source": "SURPASS-2, NEJM 2021",
+        "status": "公开支持",
+        "claim_supported": "Mounjaro 在 2 型糖尿病中兼具降糖和减重优势，使产品不是单纯美容减重。",
+        "key_data": "40 周 HbA1c 下降：tirzepatide 5/10/15 mg 约 -2.01%/-2.24%/-2.30%，semaglutide 1 mg 约 -1.86%；体重下降也更明显。",
+        "diligence_use": "支持代谢慢病入口 thesis；需要按糖尿病、糖尿病前期、肥胖合并症分层建模。",
+        "limitation": "对照为 semaglutide 1 mg，不等于对所有剂量、所有新一代竞品均占优。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34170647/"
+      },
+      {
+        "category": "临床证据",
+        "source": "SURMOUNT-4, JAMA 2024",
+        "status": "部分支持",
+        "claim_supported": "肥胖治疗更像长期慢病管理，停药反弹会影响商业模型和患者价值。",
+        "key_data": "36 周开放标签期后继续随机；week 36-88 继续 tirzepatide 体重继续下降约 5.5%，停药/安慰剂组体重反弹约 14.0%；维持至少 80% 初始减重比例约 89.5% vs 16.6%。",
+        "diligence_use": "把估值模型从一次性疗程改为长期续方、停药率、复胖和支付可及性模型。",
+        "limitation": "撤药设计揭示停药风险，但真实世界停药原因、复胖后再启动和长期留存仍需 RWE。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38078870/"
+      },
+      {
+        "category": "临床证据",
+        "source": "SURMOUNT-OSA, NEJM 2024",
+        "status": "公开支持",
+        "claim_supported": "替尔泊肽可改善伴肥胖成人 OSA 的 AHI 等终点，支撑适应症扩展。",
+        "key_data": "52 周研究中 AHI 明显下降；公开摘要口径显示试验 2 中 AHI 改善约 -29.3 vs -5.5 events/hour。",
+        "diligence_use": "用于判断肥胖相关并发症平台 upside，但每个适应症要单独看终点、支付和专科路径。",
+        "limitation": "AHI 是关键临床终点，但长期心血管、死亡和真实世界 CPAP 联合使用仍需跟踪。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38912654/"
+      },
+      {
+        "category": "安全/风险",
+        "source": "Zepbound/Mounjaro 标签与 Lilly 风险披露",
+        "status": "尚待验证",
+        "claim_supported": "产品强疗效伴随长期安全、耐受性和诉讼/监管风险，不能只看销售增长。",
+        "key_data": "标签列明胃肠道不良反应、胰腺炎、胆囊疾病、低血糖风险、急性肾损伤等注意事项；Lilly 10-K 披露与 GLP-1 类药物相关的产品责任诉讼风险。",
+        "diligence_use": "真实尽调要追踪停药原因、胃肠道反应、严重不良事件、医生处方顾虑和诉讼进展。",
+        "limitation": "标签和诉讼披露提示风险存在，不等于已证明特定风险发生率上升。",
+        "url": "https://pi.lilly.com/us/mounjaro-uspi.pdf"
+      },
+      {
+        "category": "支付/商业",
+        "source": "Lilly 10-K：价格、准入、供应与竞争风险",
+        "status": "尚待验证",
+        "claim_supported": "长期增长不只取决于疗效，还取决于净价、支付准入、供应能力和同类竞争。",
+        "key_data": "Lilly 披露 Mounjaro/Zepbound 价格和报销安排、供应限制、竞争、产品责任和监管风险均会影响商业表现；2025 年美国 Mounjaro、Zepbound realized price 受到定价安排影响。",
+        "diligence_use": "VC/BD 视角应把“强疗效”拆成增长、毛利、净价、产能、支付和竞品防守六个变量。",
+        "limitation": "公开年报不能替代 payor 合同、净价折扣、处方 cohort 和渠道库存数据。",
+        "url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000013/lly-20251231.htm"
+      },
+      {
+        "category": "中国市场",
+        "source": "ClinicalTrials / 注册与中国商业化跟踪入口",
+        "status": "待复核",
+        "claim_supported": "中国 VC 视角需要单独评估中国注册、医保、价格、院外渠道和本土竞品。",
+        "key_data": "公开临床与监管信息可追踪中国人群研究、适应症扩展和注册进度；但中国市场支付、渠道和本土 GLP-1/GIP 竞争不能直接用美国数据外推。",
+        "diligence_use": "把全球爆款 thesis 翻译成中国商业化问题：准入、定价、医保、供应、本土竞品和医生/患者接受度。",
+        "limitation": "MVP 暂未结构化中国各省医保、商保、院外渠道和本土竞品价格。",
         "url": "https://clinicaltrials.gov/search?term=tirzepatide"
       }
     ],
