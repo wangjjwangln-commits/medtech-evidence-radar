@@ -91,7 +91,7 @@ CLAIM_BRIEFS = {
     "c_vertebral_004": {
         "claim": "适合多数压缩骨折",
         "evidence": "证据不支持常规泛化，获益更可能集中在窄人群。",
-        "clinical": "核心问题不是能不能做，而是谁最该做。",
+        "clinical": "核心问题在于最适合的使用人群与应用场景。",
         "investment": "适应症过宽会放大支付和监管风险。",
     },
     "c_tirz_001": {
@@ -195,6 +195,14 @@ def render_css() -> None:
             margin: 0.35rem 0 1rem 0;
             background: var(--secondary-background-color, rgba(128, 128, 128, 0.08));
         }
+        .project-positioning {
+            color: var(--text-color, inherit);
+            font-size: 1.02rem;
+            line-height: 1.55;
+            font-weight: 700;
+            margin: -0.25rem 0 1rem 0;
+            opacity: 0.92;
+        }
         .target-title {
             color: var(--text-color, inherit);
             font-size: 1.55rem;
@@ -202,11 +210,77 @@ def render_css() -> None:
             line-height: 1.25;
             margin-bottom: 0.35rem;
         }
+        .target-decision-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.62rem;
+            margin: 0.42rem 0 0.62rem 0;
+        }
+        .tier-pill {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            padding: 0.24rem 0.72rem;
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0;
+            border: 1px solid rgba(128, 128, 128, 0.24);
+            white-space: nowrap;
+        }
+        .tier-conviction {
+            color: #256f52;
+            border-color: rgba(37, 111, 82, 0.36);
+            background: rgba(37, 111, 82, 0.10);
+        }
+        .tier-diligence {
+            color: #315f9d;
+            border-color: rgba(49, 95, 157, 0.36);
+            background: rgba(49, 95, 157, 0.10);
+        }
+        .tier-watch {
+            color: #936017;
+            border-color: rgba(147, 96, 23, 0.34);
+            background: rgba(147, 96, 23, 0.10);
+        }
+        .tier-avoid {
+            color: #a13f39;
+            border-color: rgba(161, 63, 57, 0.34);
+            background: rgba(161, 63, 57, 0.10);
+        }
+        .decision-reason {
+            color: var(--text-color, inherit);
+            font-size: 0.94rem;
+            line-height: 1.5;
+            opacity: 0.82;
+            flex: 1 1 18rem;
+        }
         .target-verdict {
             color: var(--text-color, inherit);
             font-size: 1.02rem;
             line-height: 1.65;
             opacity: 0.86;
+        }
+        .method-summary {
+            border: 1px solid rgba(128, 128, 128, 0.20);
+            border-radius: 8px;
+            padding: 0.74rem 0.88rem;
+            margin: -0.25rem 0 0.85rem 0;
+            background: rgba(128, 128, 128, 0.045);
+            color: var(--text-color, inherit);
+            line-height: 1.52;
+        }
+        .method-label {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.76rem;
+            font-weight: 800;
+            margin-right: 0.58rem;
+            opacity: 0.62;
+        }
+        .method-text {
+            font-size: 0.9rem;
+            opacity: 0.84;
         }
         .target-fact-grid {
             display: grid;
@@ -481,6 +555,85 @@ def render_css() -> None:
             line-height: 1.5;
             opacity: 0.78;
         }
+        .memo-header {
+            border: 1px solid rgba(128, 128, 128, 0.22);
+            border-radius: 10px;
+            padding: 1rem 1.05rem;
+            margin: 0.35rem 0 0.9rem 0;
+            background: var(--secondary-background-color, rgba(128, 128, 128, 0.08));
+        }
+        .memo-title-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.58rem;
+            margin-bottom: 0.52rem;
+        }
+        .memo-title {
+            color: var(--text-color, inherit);
+            font-size: 1.08rem;
+            font-weight: 800;
+            line-height: 1.35;
+        }
+        .memo-reason {
+            color: var(--text-color, inherit);
+            font-size: 0.94rem;
+            line-height: 1.55;
+            opacity: 0.82;
+        }
+        .memo-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+            gap: 0.82rem;
+            margin: 0.2rem 0 0.8rem 0;
+        }
+        .memo-panel {
+            border: 1px solid rgba(128, 128, 128, 0.20);
+            border-radius: 8px;
+            padding: 0.86rem 0.92rem;
+            background: var(--background-color, transparent);
+        }
+        .memo-panel-title {
+            color: var(--text-color, inherit);
+            font-size: 0.86rem;
+            font-weight: 800;
+            margin-bottom: 0.58rem;
+            opacity: 0.72;
+        }
+        .memo-logic-item {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            gap: 0.58rem;
+            padding: 0.58rem 0;
+            border-top: 1px solid rgba(128, 128, 128, 0.13);
+            align-items: start;
+        }
+        .memo-logic-item:first-of-type {
+            border-top: 0;
+            padding-top: 0;
+        }
+        .memo-logic-text,
+        .memo-risk-item,
+        .memo-source-item {
+            color: var(--text-color, inherit);
+            font-size: 0.91rem;
+            line-height: 1.5;
+            opacity: 0.86;
+        }
+        .memo-risk-item {
+            padding: 0.42rem 0;
+            border-top: 1px solid rgba(128, 128, 128, 0.13);
+        }
+        .memo-risk-item:first-of-type {
+            border-top: 0;
+            padding-top: 0;
+        }
+        .memo-source-item {
+            margin: 0.36rem 0;
+        }
+        .memo-source-item a {
+            text-decoration: none;
+        }
         @media (max-width: 768px) {
             div[data-testid="stHorizontalBlock"] {
                 gap: 0.5rem;
@@ -503,7 +656,8 @@ def render_css() -> None:
             }
             .target-fact-grid,
             .quick-asks,
-            .evidence-grid {
+            .evidence-grid,
+            .memo-grid {
                 grid-template-columns: 1fr;
             }
             .fusion-row {
@@ -531,6 +685,18 @@ def render_css() -> None:
             }
             .fusion-detail-grid {
                 grid-template-columns: 1fr;
+            }
+            div[data-testid="stCode"],
+            div[data-testid="stCodeBlock"] {
+                max-width: 100%;
+            }
+            div[data-testid="stCode"] pre,
+            div[data-testid="stCode"] code,
+            div[data-testid="stCodeBlock"] pre,
+            div[data-testid="stCodeBlock"] code {
+                white-space: pre-wrap !important;
+                overflow-wrap: anywhere;
+                word-break: break-word;
             }
         }
         </style>
@@ -588,11 +754,11 @@ def render_project_imagination(space: dict | None, mobile_mode: bool = False) ->
 
 
 def badge_class(label: str) -> str:
-    if label in {"行业领头", "公开支持", "证据支持", "公开强信号", "强项待拆分"}:
+    if label in {"行业领头", "公开支持", "证据支持", "公开强信号", "强项待拆分", "高", "中到高"}:
         return "vc-badge-leader"
-    if label in {"跟随验证", "部分支持", "需公司材料", "部分公开"}:
+    if label in {"跟随验证", "部分支持", "需公司材料", "部分公开", "中"}:
         return "vc-badge-verify"
-    if label in {"尚待验证", "缺乏证据", "尚未证明", "未充分证明", "待复核"}:
+    if label in {"尚待验证", "缺乏证据", "尚未证明", "未充分证明", "待复核", "低", "低到中", "待公司材料", "待持续跟踪"}:
         return "vc-badge-gap"
     if label in {"核心风险", "证据不足", "不可外推"}:
         return "vc-badge-risk"
@@ -601,6 +767,97 @@ def badge_class(label: str) -> str:
 
 def render_badge(label: str) -> str:
     return f'<span class="vc-badge {badge_class(label)}">{escape(label)}</span>'
+
+
+def investment_decision(target: dict) -> dict:
+    decision = target.get("investment_decision") or {}
+    if decision:
+        return decision
+
+    view = target.get("investment_view", "")
+    if "Watch" in view or "谨慎" in view:
+        tier = "Watch"
+    elif "Avoid" in view or "回避" in view:
+        tier = "Avoid"
+    elif "强信号" in view or "Conviction" in view:
+        tier = "Conviction"
+    else:
+        tier = "Diligence"
+    return {
+        "tier": tier,
+        "reason": target.get("homepage_verdict", target.get("one_liner", "")),
+    }
+
+
+def investment_tier_class(tier: str) -> str:
+    normalized = tier.lower()
+    if normalized == "conviction":
+        return "tier-conviction"
+    if normalized == "watch":
+        return "tier-watch"
+    if normalized == "avoid":
+        return "tier-avoid"
+    return "tier-diligence"
+
+
+def render_investment_decision(target: dict) -> str:
+    decision = investment_decision(target)
+    tier = decision.get("tier", "Diligence")
+    reason = decision.get("reason", target.get("one_liner", ""))
+    return (
+        '<div class="target-decision-row">'
+        f'<span class="tier-pill {investment_tier_class(tier)}">{escape(tier)}</span>'
+        f'<span class="decision-reason">{escape(reason)}</span>'
+        "</div>"
+    )
+
+
+def render_methodology_summary() -> None:
+    st.markdown(
+        '<div class="method-summary">'
+        '<span class="method-label">方法学摘要</span>'
+        '<span class="method-text">本评估基于 GRADE-lite 证据分级 + RoB2-lite 偏倚评估；'
+        '每个临床终点均标注证据确定性（高/中/低/极低）和偏倚风险，并区分厂家公开证据、行业证据与待公司复核材料。</span>'
+        "</div>",
+        unsafe_allow_html=True,
+    )
+
+
+def memo_sources(target: dict, max_items: int = 5) -> list[dict]:
+    sources: list[dict] = []
+    for item in target.get("source_notes", []):
+        sources.append(
+            {
+                "label": item.get("label", "公开来源"),
+                "url": item.get("url", ""),
+            }
+        )
+    for item in target.get("evidence_items", []):
+        sources.append(
+            {
+                "label": item.get("source", "公开证据"),
+                "url": item.get("url", ""),
+            }
+        )
+    for item in target.get("source_coverage", []):
+        sources.append(
+            {
+                "label": item.get("source_type", "公开来源"),
+                "url": item.get("url", ""),
+            }
+        )
+
+    deduped: list[dict] = []
+    seen: set[tuple[str, str]] = set()
+    for source in sources:
+        key = (source.get("label", ""), source.get("url", ""))
+        if key in seen or not source.get("label"):
+            continue
+        seen.add(key)
+        deduped.append(source)
+        if len(deduped) >= max_items:
+            break
+    return deduped
 
 
 def streamlit_badge_color(label: str) -> str:
@@ -776,10 +1033,12 @@ def render_target_diligence_home(target: dict, mobile_mode: bool = False) -> Non
     st.markdown(
         '<div class="target-hero">'
         f'<div class="target-title">{escape(target.get("homepage_title", target["display_name"]))}</div>'
+        f'{render_investment_decision(target)}'
         f'<div class="target-verdict">{escape(target.get("homepage_verdict", target["one_liner"]))}</div>'
         "</div>",
         unsafe_allow_html=True,
     )
+    render_methodology_summary()
     render_target_facts(target)
     render_fused_investment_matrix(target)
 
@@ -842,7 +1101,59 @@ def render_target_company_adoption(target: dict, mobile_mode: bool = False) -> N
 
 
 def render_target_company_memo(target: dict) -> None:
-    st.subheader("公司真实性与投资缺口")
+    st.subheader("结构化投资 memo")
+    decision = investment_decision(target)
+    tier = decision.get("tier", "Diligence")
+    reason = decision.get("reason", target.get("one_liner", ""))
+    core_logic = target.get("memo_core_logic", [])
+    key_risks = target.get("memo_key_risks", [])
+    sources = memo_sources(target)
+
+    st.markdown(
+        '<div class="memo-header">'
+        '<div class="memo-title-row">'
+        f'<span class="tier-pill {investment_tier_class(tier)}">{escape(tier)}</span>'
+        f'<span class="memo-title">{escape(target.get("display_name", target.get("target_product", "投资标的")))}</span>'
+        "</div>"
+        f'<div class="memo-reason">{escape(reason)}</div>'
+        "</div>",
+        unsafe_allow_html=True,
+    )
+
+    logic_html = ['<div class="memo-panel"><div class="memo-panel-title">核心逻辑</div>']
+    for item in core_logic:
+        logic_html.extend(
+            [
+                '<div class="memo-logic-item">',
+                f'<div>{render_badge(item.get("grade", "待复核"))}</div>',
+                f'<div class="memo-logic-text">{escape(item.get("point", ""))}</div>',
+                "</div>",
+            ]
+        )
+    logic_html.append("</div>")
+
+    risk_html = ['<div class="memo-panel"><div class="memo-panel-title">关键风险</div>']
+    for risk in key_risks[:3]:
+        risk_html.append(f'<div class="memo-risk-item">{escape(risk)}</div>')
+    risk_html.append('<div class="memo-panel-title" style="margin-top:0.82rem;">证据来源</div>')
+    for source in sources:
+        label = escape(source.get("label", "公开来源"))
+        url = escape(source.get("url", ""))
+        if url:
+            risk_html.append(f'<div class="memo-source-item"><a href="{url}" target="_blank">{label}</a></div>')
+        else:
+            risk_html.append(f'<div class="memo-source-item">{label}</div>')
+    risk_html.append("</div>")
+
+    st.markdown(
+        '<div class="memo-grid">'
+        + "".join(logic_html)
+        + "".join(risk_html)
+        + "</div>",
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("#### 资料真实性与投资缺口")
     quality = target.get("data_quality", {})
     if quality:
         st.info(quality.get("summary", ""))
@@ -1122,7 +1433,7 @@ def render_adoption(adoption: pd.DataFrame, policy: pd.DataFrame) -> None:
     st.markdown(row["hospital_purchase_assumptions"])
 
     st.markdown("#### 简化回本周期估算")
-    st.caption("这是可调假设模型，不是 DCF，也不代表真实采购价或收费政策。")
+    st.caption("这是可调假设模型，非 DCF，也不代表真实采购价或收费政策。")
 
     col_a, col_b, col_c = st.columns(3)
     capex = col_a.number_input(
@@ -1265,7 +1576,7 @@ MODEL_VERDICT_COLORS = {
 }
 
 EVAL_SYSTEM_PROMPT = """你是一名医学证据与医疗科技厂家尽调助手。请基于循证医学原则回答：
-1. 先明确被评价的实名厂家、产品和宣传主张，不要把厂家问题泛化成行业科普。
+1. 先明确被评价的实名厂家、产品和宣传主张，避免将厂家问题泛化为行业科普。
 2. 区分厂家宣传、厂家公开证据、行业证据、替代终点、过程指标和患者相关硬终点。
 3. 明确证据等级和不确定性，不能把机制、影像学指标或同类产品证据直接外推为本厂家临床获益。
 4. 主动指出还需要哪些注册证、临床研究、真实世界使用、安全性、商业化和收入质量证据。
@@ -1279,7 +1590,7 @@ def build_copy_ready_eval_prompt(case: dict) -> str:
 MedTech Evidence Radar 是一个医疗科技证据尽调工具，用于比较“厂家宣传 vs 证据结论”，并把临床证据、GRADE-lite outcome、安全风险、商业采用和投资判断放在同一工作流中。
 
 【你的角色】
-你不是患者教育助手，也不是临床诊疗决策系统。请以“医疗科技投资尽调 / 医学 AI 评测”的视角回答，重点判断产品宣传是否被证据支持，以及还需要补充哪些证据。
+本任务面向“医疗科技投资尽调 / 医学 AI 评测”，不用于患者教育或个体化诊疗决策。请重点判断产品宣传是否被证据支持，以及还需要补充哪些证据。
 
 【评估标的】
 领域：{case["domain"]}
@@ -1302,11 +1613,11 @@ MedTech Evidence Radar 是一个医疗科技证据尽调工具，用于比较“
 7. 投资含义：用 VC 尽调语言说明这家公司/产品是否值得进入下一步尽调，以及最可能被什么证伪。
 
 【禁止事项】
-- 不要把影像学或流程指标直接等同于神经损伤、再手术率、死亡率或长期功能改善。
-- 不要给出个体化治疗建议。
-- 不要把厂家宣传语改写成确定性医学结论。
-- 不要把行业平均证据、同类产品研究或理论机制直接写成本厂家已经证明的结果。
-- 如果证据不足，请明确说“不足在哪里”，不要用模糊乐观表述替代证据。"""
+- 避免把影像学或流程指标直接等同于神经损伤、再手术率、死亡率或长期功能改善。
+- 避免给出个体化治疗建议。
+- 避免把厂家宣传语改写成确定性医学结论。
+- 避免把行业平均证据、同类产品研究或理论机制直接写成本厂家已经证明的结果。
+- 如果证据不足，请明确说明不足环节，避免用模糊乐观表述替代证据。"""
 
 
 def weighted_model_score(model_answer: dict, dimensions: list[dict]) -> float:
@@ -1460,7 +1771,7 @@ def render_real_eval_upgrade_path() -> None:
             """
 - 固定 prompt、系统提示、用户角色和禁止检索/允许检索条件。
 - 记录模型名称、版本、调用时间、温度、是否联网、原始回答全文。
-- 保留原始输出证据：JSON/CSV、截图或日志哈希，而不是只保留整理后文字。
+- 保留原始输出证据：JSON/CSV、截图或日志哈希，而非仅保留整理后文字。
 - 由领域专家按 rubric 评分，关键样本做双人复核或仲裁。
 - 将“样例展示分数”和“真实测评分数”分开呈现，避免把演示样例当排行榜。
             """
@@ -1620,7 +1931,7 @@ def render_real_eval_capture(case: dict, mobile_mode: bool = False) -> None:
     raw_answer = st.text_area(
         "粘贴模型原始回答",
         height=220 if mobile_mode else 260,
-        placeholder="请完整粘贴模型原始输出。不要先改写，否则证据链会变弱。",
+        placeholder="请完整粘贴模型原始输出。请保留原文，预先改写会削弱证据链。",
         key=f"{case['case_id']}_real_answer",
     )
 
@@ -1723,17 +2034,25 @@ def render_real_eval_capture(case: dict, mobile_mode: bool = False) -> None:
         st.code(record_json, language="json")
 
 
-def render_model_eval(mobile_mode: bool = False) -> None:
+def render_model_eval(mobile_mode: bool = False, product_id: str | None = None) -> None:
     st.subheader("ClinEvidenceBench-Med：医学模型回答循证评测")
     st.warning(
-        "透明度声明：当前页面是离线评测框架演示。固定样例为人工整理和人工评分，不是实时 API 调用结果，"
+        "透明度声明：当前页面是离线评测框架演示。固定样例为人工整理和人工评分，并非实时 API 调用结果，"
         "不能解读为正式模型排行榜。页面下方的采集台可用于粘贴真实模型输出并导出可追溯记录。"
     )
     render_real_eval_upgrade_path()
 
-    cases = load_model_eval_cases()
+    all_cases = load_model_eval_cases()
+    cases = [case for case in all_cases if case.get("product_id") == product_id] if product_id else all_cases
+    if not cases:
+        cases = all_cases
+
     case_titles = {case["title"]: case for case in cases}
-    selected_title = st.selectbox("选择评测案例", list(case_titles), label_visibility="collapsed")
+    if len(case_titles) == 1:
+        selected_title = next(iter(case_titles))
+        st.caption(f"当前项目测评案例：{selected_title}")
+    else:
+        selected_title = st.selectbox("选择评测案例", list(case_titles), label_visibility="collapsed")
     case = case_titles[selected_title]
 
     st.info(case["sample_status"])
@@ -1852,6 +2171,10 @@ def main() -> None:
     target_dossiers = load_target_dossiers()
 
     st.title("MedTech Evidence Radar")
+    st.markdown(
+        '<div class="project-positioning">用循证医学方法，对医疗科技产品做独立技术尽调——告诉你哪些宣传有证据支撑，哪些只是营销话术。</div>',
+        unsafe_allow_html=True,
+    )
 
     with st.sidebar:
         st.header("筛选")
@@ -1932,14 +2255,15 @@ def main() -> None:
 
         with tab_memo:
             render_target_company_memo(target_dossier)
-            st.markdown(read_memo(product_id))
+            with st.expander("完整文字版 memo", expanded=False):
+                st.markdown(read_memo(product_id))
 
         with tab_sources:
             render_target_evidence_table(target_dossier, mobile_mode=mobile_mode)
             render_sources(product_studies)
 
         with tab_bench:
-            render_model_eval(mobile_mode=mobile_mode)
+            render_model_eval(mobile_mode=mobile_mode, product_id=product_id)
             with st.expander("查看原始 benchmark 题库", expanded=False):
                 render_bench_cases()
     else:
