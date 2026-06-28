@@ -533,7 +533,7 @@ def badge_class(label: str) -> str:
         return "vc-badge-leader"
     if label in {"跟随验证", "部分支持", "需公司材料", "部分公开"}:
         return "vc-badge-verify"
-    if label in {"尚待验证", "缺乏证据", "尚未证明", "未充分证明"}:
+    if label in {"尚待验证", "缺乏证据", "尚未证明", "未充分证明", "待复核"}:
         return "vc-badge-gap"
     if label in {"核心风险", "证据不足", "不可外推"}:
         return "vc-badge-risk"
@@ -549,7 +549,7 @@ def streamlit_badge_color(label: str) -> str:
         return "green"
     if label in {"部分公开", "部分支持", "跟随验证", "需公司材料"}:
         return "blue"
-    if label in {"尚待验证", "未充分证明", "尚未证明", "缺乏证据"}:
+    if label in {"尚待验证", "未充分证明", "尚未证明", "缺乏证据", "待复核"}:
         return "orange"
     if label in {"证据不足", "核心风险", "不可外推"}:
         return "red"
@@ -703,7 +703,7 @@ def render_target_company_outcome(target: dict, mobile_mode: bool = False) -> No
             with st.container(border=True):
                 st.markdown(f"**{row['claim']}**")
                 evidence_level = row.get("company_evidence_level", "待复核")
-                st.badge(evidence_level, color=streamlit_badge_color(evidence_level))
+                st.markdown(render_badge(evidence_level), unsafe_allow_html=True)
                 st.write(row["manufacturer_evidence"])
                 st.caption(f"缺口：{row['evidence_gap']}")
 
