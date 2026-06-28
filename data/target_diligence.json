@@ -1,0 +1,893 @@
+[
+  {
+    "target_id": "tian_mouji_robotics",
+    "product_id": "spine_robotics",
+    "display_name": "天某玑机器人",
+    "homepage_title": "天某玑机器人｜VC 初筛",
+    "homepage_verdict": "结论：不是表现差，而是公开层面强、投资层面还要补证据；应用规模和收入恢复支持进入下一轮尽调。",
+    "reference_note": "半匿名页面。公开资料参考国内手术机器人代表公司及 TiRobot / 天玑系列；具体投资结论需以公司访谈、招采、注册证、财务和临床资料复核为准。",
+    "company_profile": "国内手术机器人代表性标的，产品覆盖脊柱与创伤等硬组织定位场景；适合展示中国 VC 如何从行业证据下钻到公司证据。",
+    "target_product": "天某玑机器人",
+    "target_scope": "脊柱置钉 / 创伤骨科精准定位 / 复杂骨科手术辅助",
+    "investment_view": "进入下一轮尽调",
+    "evidence_portability": "应用规模强；临床外推需验证",
+    "industry_position": "应用规模行业前列；临床证据跟随验证",
+    "position_summary": "公司公开应用规模强，不能简单写成表现差；投资结论仍要回到本产品真实世界临床数据、单机使用率和收入质量。",
+    "proof_status": "需公司材料",
+    "company_evidence_status": "公开信息可支持初筛；投资级判断仍需公司提供本产品真实世界使用和商业数据",
+    "core_risk": "行业证据不能直接外推为本公司硬临床获益或商业回报",
+    "one_liner": "行业层面“机器人提升置钉精度”证据较强；若目标公司能证明装机后高频使用、复杂病例真实价值和可持续服务收入，则具备进入下一轮尽调价值。",
+    "upside": "如果成立，最大 upside 是国产骨科机器人从设备销售走向“设备 + 耗材/工具包 + 技术服务 + 数据平台”的长期手术基础设施。",
+    "proof": "公开资料和同类临床研究支持机器人辅助置钉精度提升；公司层面已有产品、临床应用和国产替代叙事基础。",
+    "gap": "仍需证明本产品自己的硬终点、真实世界使用率、故障/注册失败处置、医院回本和服务收入爬坡。",
+    "kill_risk": "若装机后年手术量低、复杂病例价值不明显、服务/耗材收入无法放量，或核心宣传只依赖行业文献外推，则投资确定性显著下降。",
+    "public_data_summary": [
+      {
+        "label": "公开应用",
+        "value": ">15 万例累计手术",
+        "note": "2025 年报口径，需回看分医院/分适应证明细"
+      },
+      {
+        "label": "2025 增量",
+        "value": ">4.9 万例手术",
+        "note": "体现使用增长，但仍不是单机使用率"
+      },
+      {
+        "label": "2025 收入",
+        "value": "2.79 亿元",
+        "note": "营收同比 +55.90%，归母净利润仍亏损"
+      },
+      {
+        "label": "数据结论",
+        "value": "应用强，仍需尽调",
+        "note": "公开资料支持看项目，但不等于投资级证据闭环"
+      }
+    ],
+    "data_quality": {
+      "summary": "当前页面使用的是公开资料和行业研究口径，不是编造数据；公开层面看，天玑不是表现差，而是应用规模、注册进展和收入恢复均有正向信号。但公开资料只适合 VC 初筛，不能替代正式公司尽调。",
+      "verified": [
+        "官网可证实产品主张：精准定位、低辐射、适应症覆盖脊柱/创伤等场景。",
+        "2025 年报/公告口径可证实：2025 年手术量超过 4.9 万例，截至 2025 年底累计超过 15 万例。",
+        "2025 年报口径可证实：营业收入 27,881.89 万元，同比增长 55.90%，归母净利润仍亏损。"
+      ],
+      "missing": [
+        "本产品分版本、分适应证、分中心的真实世界临床结果。",
+        "每台设备年手术量、开机率、停机率、转徒手率和售后响应。",
+        "设备、耗材/工具包、技术服务、维保收入拆分和毛利。",
+        "硬临床终点：神经损伤、翻修率、PROMs、住院成本和长期随访。",
+        "医院端收费路径、回本周期、医生真实采用意愿和竞品替代风险。"
+      ]
+    },
+    "decision_cards": [
+      {
+        "label": "是否真用",
+        "text": "每台设备年手术量、开机率、停机率、转徒手率。"
+      },
+      {
+        "label": "是否真好",
+        "text": "本品 Grade A 置钉率、复杂病例价值、硬终点。"
+      },
+      {
+        "label": "是否真赚钱",
+        "text": "设备之外的工具包、技术服务、维保收入占比。"
+      },
+      {
+        "label": "如何被证伪",
+        "text": "装机有但不开机；医生不用；服务收入起不来。"
+      }
+    ],
+    "decision_matrix": [
+      {
+        "claim": "精准定位 / 置钉更准",
+        "manufacturer_claim": "官网主张可精准定位植入物或手术器械，覆盖脊柱、骨盆、四肢等定位场景。",
+        "manufacturer_evidence": "官网产品页、年报和既往 TiRobot 临床研究共同支持：产品已商业化落地，且同类/本系机器人在置钉精度上有临床研究基础。",
+        "company_evidence_level": "公开支持",
+        "matrix_conclusion": "公开支持",
+        "matrix_summary": "精度提升有公开产品资料和临床研究支撑；硬临床获益仍需拆分。",
+        "industry_summary": "RCT/meta 支持置钉精度提升；主要是影像学终点。",
+        "industry": "RCT/meta-analysis 支持机器人辅助置钉精度提升；但主要是影像学替代终点，不能自动等同于硬临床获益。",
+        "evidence_gap": "仍要看本产品不同代际、不同术式、不同医院的 Grade A 置钉率、复杂病例比例和学习曲线。",
+        "position": "强项待拆分",
+        "support": "证据支持",
+        "action": "要本品病例量、Grade A 置钉率、复杂病例占比。"
+      },
+      {
+        "claim": "减少风险 / 更安全",
+        "manufacturer_claim": "官网宣传高风险区域优势、降低手术风险和并发症。",
+        "manufacturer_evidence": "公开资料能说明产品用于复杂定位和高风险解剖场景，但未充分披露分适应证硬终点结果。",
+        "company_evidence_level": "部分公开",
+        "matrix_conclusion": "证据不足",
+        "matrix_summary": "公开资料不能证明神经损伤、翻修率或 PROMs 明确改善。",
+        "industry_summary": "硬安全终点证据不足，不能从“更准”直接外推。",
+        "industry": "行业证据不能从“更准”直接推出神经损伤、翻修率、PROMs 或长期并发症改善。",
+        "evidence_gap": "需要公司给出神经损伤、再手术、感染、PROMs、随访时间和不良事件处置台账。",
+        "position": "未充分证明",
+        "support": "证据不足",
+        "action": "不能当核心卖点；要硬终点和不良事件台账。"
+      },
+      {
+        "claim": "低辐射 / 流程更顺",
+        "manufacturer_claim": "官网主张减少 X 线暴露、简化步骤、自动配准并提升流程。",
+        "manufacturer_evidence": "产品资料明确提出低辐射、自动注册和 2D/3D 规划；公开临床文献对术者辐射下降有支持。",
+        "company_evidence_level": "部分公开",
+        "matrix_conclusion": "部分支持",
+        "matrix_summary": "术者辐射下降较可信；流程效率和手术时间仍不稳定。",
+        "industry_summary": "辐射下降较有支持；效率/手术时间结论不稳定。",
+        "industry": "术者辐射下降有支持；但手术时间、注册失败、摆位成本和整体效率在不同中心间差异较大。",
+        "evidence_gap": "需要真实使用中心访谈：注册失败率、转徒手率、术前准备时间、术中等待时间和团队磨合成本。",
+        "position": "跟随验证",
+        "support": "部分支持",
+        "action": "查中心流程数据和医生访谈，别只听销售叙事。"
+      },
+      {
+        "claim": "应用规模 / 商业化恢复",
+        "manufacturer_claim": "公司叙事强调装机应用扩大、手术量增长和国产手术机器人平台化。",
+        "manufacturer_evidence": "2025 年报口径显示年度手术量超过 4.9 万例、累计超过 15 万例，营业收入 2.79 亿元且同比增长 55.90%。",
+        "company_evidence_level": "公开强信号",
+        "matrix_conclusion": "公开强信号",
+        "matrix_summary": "手术量和收入恢复是强信号；仍需验证单机使用率和收入质量。",
+        "industry_summary": "临床文献不能证明商业模式；需看装机后使用。",
+        "industry": "商业化强弱不能由临床文献证明；机器人行业普遍要区分装机、开机率、单机手术量和可持续服务收入。",
+        "evidence_gap": "还缺装机医院清单、单机年手术量、收入结构、毛利、现金流、续费/复购、工具包或服务费占比。",
+        "position": "尚待验证",
+        "support": "尚未证明",
+        "action": "要收入拆分、合同、服务费、维保和医院回本模型。"
+      },
+      {
+        "claim": "适应症与产品代际扩展",
+        "manufacturer_claim": "公开资料显示产品覆盖脊柱、创伤、关节等方向，并持续推进新一代产品和注册。",
+        "manufacturer_evidence": "官网和公告可支持产品线扩展叙事；注册进展和产品代际需要逐项回到 NMPA/公告/公司材料核对。",
+        "company_evidence_level": "公开支持",
+        "matrix_conclusion": "部分支持",
+        "matrix_summary": "平台扩展有公开资料支撑；各术式价值和注册边界需逐项核对。",
+        "industry_summary": "平台 upside 成立，但每个术式需独立验证。",
+        "industry": "多适应症平台是 upside，但每个术式的临床价值、科室付费意愿和竞品格局不同，不能用一个术式外推全部。",
+        "evidence_gap": "需要产品代际清单、注册证、适应症边界、各术式收入占比、竞品替代和未来 3 年路线图。",
+        "position": "行业领头",
+        "support": "部分支持",
+        "action": "拆产品线，不要只看“机器人平台”大叙事。"
+      }
+    ],
+    "comparison_rows": [
+      {
+        "claim": "机器人辅助置钉更准",
+        "industry_evidence": "同类 RCT/meta-analysis 支持影像学置钉精度提升。",
+        "company_evidence": "公开资料显示目标产品覆盖脊柱/创伤定位场景；仍需本产品分适应证、分医院、分术者的真实世界数据。",
+        "portability": "跟随验证",
+        "vc_implication": "可支持行业 thesis，但投资前应核实本产品自己的病例量、复杂病例占比和学习曲线。"
+      },
+      {
+        "claim": "显著降低神经损伤/翻修率",
+        "industry_evidence": "硬临床终点证据不足，不能从置钉精度直接外推。",
+        "company_evidence": "公开信息不足以支持强结论；需公司提供神经损伤、再手术、PROMs、随访和样本量。",
+        "portability": "缺乏证据",
+        "vc_implication": "不能作为核心投资主张；应下调宣传强度，作为后续临床证据 gap。"
+      },
+      {
+        "claim": "降低术者辐射并改善医生体验",
+        "industry_evidence": "部分研究支持术者辐射下降，但患者辐射和整体流程仍需拆分。",
+        "company_evidence": "需目标医院访谈确认实际流程：配准、透视、摆位、转徒手和团队磨合。",
+        "portability": "跟随验证",
+        "vc_implication": "可作为医生推进意愿卖点，但必须验证是否牺牲手术效率。"
+      },
+      {
+        "claim": "设备销售后可形成持续收入",
+        "industry_evidence": "产业逻辑成立，但临床文献不能证明商业模式。",
+        "company_evidence": "需拆分设备、耗材/工具包、技术服务、维保、中心共建等收入结构和毛利。",
+        "portability": "尚待验证",
+        "vc_implication": "这是公司级核心问题，必须看财务、合同和医院使用数据，不能用行业证据替代。"
+      }
+    ],
+    "commercial_signals": [
+      {
+        "dimension": "医生推进意愿",
+        "summary": "年轻医生和复杂病例中心更可能接受；高年资术者若徒手置钉熟练，会更关注流程是否变慢。",
+        "diligence_question": "头部脊柱/创伤医生是否主动要求使用？还是由医院设备采购或品牌展示推动？"
+      },
+      {
+        "dimension": "医院采购意愿",
+        "summary": "头部三甲、区域中心和复杂病例量高的医院更容易形成采购理由；低量医院回本压力大。",
+        "diligence_question": "单台设备年手术量、收费路径、设备科预算和招采节奏是否支持回本？"
+      },
+      {
+        "dimension": "装机后使用率",
+        "summary": "VC 应关注装机后真实使用，而不是只看装机数或中标数。",
+        "diligence_question": "过去 12 个月每台设备手术量、开机率、停机率、转徒手率是多少？"
+      },
+      {
+        "dimension": "服务与耗材收入",
+        "summary": "若业务能从一次性设备销售转向技术服务和工具包，商业质量会明显改善。",
+        "diligence_question": "技术服务费、工具包、维保和培训收入占比是否提升？续费/复购是否可验证？"
+      }
+    ],
+    "policy_payment": [
+      {
+        "topic": "国产替代与创新器械",
+        "signal": "政策层面对国产高端医疗设备和手术机器人有支持，但不会自动转化为医院采购。",
+        "risk": "仍需通过预算、招采、临床科室需求和医院绩效约束。"
+      },
+      {
+        "topic": "DRG/DIP 与收费路径",
+        "signal": "机器人辅助若不能带来可收费项目或效率/住院成本改善，医院端采用会受限。",
+        "risk": "若患者感知弱且医院无法明确收费或控费收益，推广速度可能慢于产业叙事。"
+      },
+      {
+        "topic": "集采/招采",
+        "signal": "设备采购与耗材/工具包价格体系需要分别看；不能简单用高值耗材集采逻辑替代。",
+        "risk": "若后续工具包或相关耗材价格承压，服务收入模型需重估。"
+      }
+    ],
+    "diligence_requests": [
+      "本产品 NMPA 注册证、适应证、产品代际差异和在研升级路线",
+      "本产品临床研究全文、真实世界研究、分适应证病例量和研究终点",
+      "过去 24 个月装机医院清单、每台设备年手术量、开机率和停机率",
+      "术中注册失败率、转徒手率、设备故障、售后响应和不良事件记录",
+      "头部医生访谈名单：主动使用理由、阻力、学习曲线和复杂病例价值",
+      "设备售价、医院收费路径、耗材/工具包/技术服务收入结构和毛利",
+      "招采中标、未中标和试用转采购数据",
+      "核心竞品对比：美敦力 Mazor、Stryker Mako、其他国产骨科机器人",
+      "未来 3 年销售预测背后的装机、使用率和服务收入假设",
+      "估值与收入质量：设备销售一次性收入 vs 可持续服务/耗材收入"
+    ],
+    "diligence_groups": [
+      {
+        "group": "临床证据",
+        "items": [
+          "本产品研究全文",
+          "硬终点与随访",
+          "转徒手/故障记录"
+        ]
+      },
+      {
+        "group": "商业化",
+        "items": [
+          "装机后年手术量",
+          "服务/耗材收入占比",
+          "试用转采购数据"
+        ]
+      },
+      {
+        "group": "医院采用",
+        "items": [
+          "头部医生访谈",
+          "收费与回本路径",
+          "设备科采购阻力"
+        ]
+      },
+      {
+        "group": "财务与估值",
+        "items": [
+          "收入质量拆分",
+          "毛利与续费",
+          "估值假设敏感性"
+        ]
+      }
+    ],
+    "source_coverage": [
+      {
+        "source_type": "官网/产品页",
+        "status": "已纳入",
+        "what_it_proves": "能证明厂家公开宣传口径：精准定位、低辐射、自动注册、2D/3D 规划和多场景定位。",
+        "what_it_cannot_prove": "不能证明真实世界硬终点、不同医院使用率、故障处置和商业回报。",
+        "url": "https://en.tinavi.com/index.php?a=type&c=article&tid=100"
+      },
+      {
+        "source_type": "交易所公告/年报",
+        "status": "已纳入",
+        "what_it_proves": "能证明 2025 年收入、同比增速、年度手术量、累计手术量和公司经营披露口径。",
+        "what_it_cannot_prove": "不能拆出单机手术量、服务/耗材收入占比、毛利质量和每家医院回本周期。",
+        "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688277"
+      },
+      {
+        "source_type": "监管注册/NMPA",
+        "status": "待逐项复核",
+        "what_it_proves": "理论上能核对注册证、适应症边界、产品代际和变更记录，是下一轮尽调必须补齐的官方证据。",
+        "what_it_cannot_prove": "注册证不能证明临床优效、医生真实使用意愿或商业质量。",
+        "url": "https://www.nmpa.gov.cn/"
+      },
+      {
+        "source_type": "PubMed/医学文献",
+        "status": "已纳入方向性证据",
+        "what_it_proves": "能支持机器人辅助置钉精度、部分辐射暴露等行业临床证据判断，其中部分研究涉及 TiRobot/Tianji 系统。",
+        "what_it_cannot_prove": "不能直接等同于当前销售产品、全部术式和全部医院的真实世界表现。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=TiRobot+pedicle+screw"
+      },
+      {
+        "source_type": "ClinicalTrials.gov/试验登记",
+        "status": "已检索，需继续匹配",
+        "what_it_proves": "可辅助追踪公开登记研究、研究终点和随访设计。",
+        "what_it_cannot_prove": "登记信息不等于发表结果，也不一定覆盖中国真实世界商业使用。",
+        "url": "https://clinicaltrials.gov/search?term=TiRobot"
+      },
+      {
+        "source_type": "行业媒体/二级资料",
+        "status": "仅作交叉验证",
+        "what_it_proves": "能帮助快速定位公司进展、产业叙事和关键公开数字。",
+        "what_it_cannot_prove": "不能替代官网、公告、注册证、全文文献和公司原始材料。",
+        "url": "https://m.cnpharm.com/c/2025-06-19/1073984.shtml"
+      }
+    ],
+    "source_notes": [
+      {
+        "label": "公开产品资料",
+        "summary": "公司官网介绍 TiRobot / 天玑系列可用于脊柱、骨盆和四肢等定位场景，兼容 2D/3D 规划模式，并提出低辐射、自动注册等产品主张。",
+        "url": "https://en.tinavi.com/index.php?a=type&c=article&tid=100"
+      },
+      {
+        "label": "2025 年度报告口径",
+        "summary": "公司公告口径显示 2025 年手术量超过 4.9 万例，截至 2025 年底累计开展手术超过 15 万例；2025 年营业收入 27,881.89 万元，同比增长 55.90%。",
+        "url": "https://www.sse.com.cn/assortment/stock/list/info/announcement/index.shtml?productId=688277"
+      },
+      {
+        "label": "行业二级资料",
+        "summary": "行业媒体曾基于年报等资料整理其临床应用和市场进展；二级资料只能用于初筛，投资前仍应回到公告和公司原始材料。",
+        "url": "https://m.cnpharm.com/c/2025-06-19/1073984.shtml"
+      },
+      {
+        "label": "PubMed 检索入口",
+        "summary": "用于持续补充 TiRobot / Tianji / robot-assisted pedicle screw 相关 RCT、meta-analysis 和真实世界研究。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=TiRobot+pedicle+screw"
+      },
+      {
+        "label": "NMPA 注册复核入口",
+        "summary": "用于逐项核对注册证、适应症和产品代际；MVP 暂未完成逐证编号结构化。",
+        "url": "https://www.nmpa.gov.cn/"
+      }
+    ]
+  },
+  {
+    "target_id": "kinetic_vertebral_augmentation",
+    "product_id": "vertebral_augmentation",
+    "display_name": "凯利泰椎体强化产品线",
+    "homepage_title": "凯利泰椎体强化｜VC 初筛",
+    "homepage_verdict": "结论：公司在椎体强化耗材方向有明确公开业务基础；但行业证据高度依赖患者选择，不能把“微创止痛”泛化为所有压缩骨折患者。",
+    "reference_note": "实名页面。公开资料参考凯利泰公告/年报、官网与椎体成形/后凸成形公开临床研究；投资结论需以注册证、招采、中标、产品线收入拆分和医院访谈复核为准。",
+    "company_profile": "凯利泰是国内椎体强化相关器械代表企业之一，围绕 PVP/PKP、骨水泥、球囊扩张及配套工具形成业务基础。",
+    "target_product": "凯利泰椎体成形/后凸成形相关耗材",
+    "target_scope": "骨质疏松性椎体压缩骨折 / PVP / PKP / 骨水泥与配套工具",
+    "investment_view": "谨慎进入下一轮尽调",
+    "evidence_portability": "行业证据分裂；公司证据需逐产品核对",
+    "industry_position": "国内成熟玩家；适应症边界决定价值",
+    "position_summary": "公司公开资料支持其在椎体强化赛道有业务基础，但产品价值不能脱离急性重痛、责任椎体明确和保守治疗失败等窄人群条件。",
+    "proof_status": "需注册证与招采复核",
+    "company_evidence_status": "公开资料可支持公司业务存在和产品线方向；投资级判断仍需产品注册证、分品类收入、招采价格和医院真实使用数据。",
+    "core_risk": "行业临床证据存在 sham 对照争议，若公司宣传泛化适应症，会放大支付、合规和临床采用风险。",
+    "one_liner": "凯利泰方向不是“术式有没有用”的单一问题，而是能否把产品定位收窄到急性重痛、责任椎体明确且保守治疗效果差的人群，并证明材料安全性、价格韧性和医院端使用逻辑。",
+    "upside": "若成立，upside 来自成熟耗材平台在老龄化骨质疏松骨折中的稳定需求、材料/工具差异化和术后骨质疏松管理闭环。",
+    "proof": "公司公告与官网支持其椎体强化业务基础；行业证据支持特定急性重痛人群可能短期获益。",
+    "gap": "仍需补齐本公司具体产品注册证、分品类收入、骨水泥渗漏/并发症台账、招采价格和院端使用数据。",
+    "kill_risk": "若销售主要依赖泛化适应症、价格持续承压、材料差异化不足或医院端因 DRG/DIP 控费收缩使用，投资确定性下降。",
+    "public_data_summary": [
+      {
+        "label": "业务基础",
+        "value": "椎体强化成熟产品线",
+        "note": "公开资料支持 PVP/PKP 相关耗材布局"
+      },
+      {
+        "label": "行业证据",
+        "value": "分裂",
+        "note": "sham RCT 阴性与急性重痛阳性研究并存"
+      },
+      {
+        "label": "价值人群",
+        "value": "窄人群",
+        "note": "急性、重痛、责任椎体明确更可信"
+      },
+      {
+        "label": "数据结论",
+        "value": "可看，需严核",
+        "note": "重点核注册证、价格、并发症和真实使用"
+      }
+    ],
+    "data_quality": {
+      "summary": "当前页面使用公开公告、官网产品信息和椎体强化行业 RCT/系统综述口径。它可支持 VC 初筛，但不能替代公司提供的产品注册证、销售拆分、招采价格和真实世界安全数据。",
+      "verified": [
+        "公开资料可支持凯利泰在椎体强化相关器械方向有产品与业务基础。",
+        "公开临床研究可支持椎体强化在急性重痛等窄人群中可能存在短期疼痛获益。",
+        "sham 对照研究也提示常规泛化使用证据不足，适应症边界必须收紧。"
+      ],
+      "missing": [
+        "具体注册证号、适应症、产品代际和关键原材料差异。",
+        "椎体相关产品分品类收入、毛利率、集采/招采价格和渠道结构。",
+        "本公司产品的骨水泥渗漏、肺栓塞、感染、神经压迫等真实世界安全台账。",
+        "头部医院真实使用量、患者选择标准、DRG/DIP 下单例经济账。",
+        "与美敦力 Kyphon、国内竞品骨水泥/球囊系统的价格和性能对比。"
+      ]
+    },
+    "decision_cards": [
+      {
+        "label": "是否真适合",
+        "text": "急性重痛、责任椎体明确、保守治疗失败人群占比。"
+      },
+      {
+        "label": "是否真安全",
+        "text": "骨水泥渗漏、肺栓塞、神经压迫和感染台账。"
+      },
+      {
+        "label": "是否真赚钱",
+        "text": "集采后价格、分品类毛利、医院端单例结余。"
+      },
+      {
+        "label": "如何被证伪",
+        "text": "适应症泛化、价格崩塌、差异化不足或并发症风险被放大。"
+      }
+    ],
+    "decision_matrix": [
+      {
+        "claim": "快速缓解疼痛",
+        "manufacturer_claim": "厂家通常强调椎体强化可微创、快速止痛、帮助患者早期活动。",
+        "manufacturer_evidence": "凯利泰公开资料支持其拥有椎体强化相关耗材产品线；但公开资料层面需进一步匹配具体产品的临床研究和注册适应症。",
+        "company_evidence_level": "部分公开",
+        "matrix_conclusion": "部分支持",
+        "matrix_summary": "行业证据支持急性重痛窄人群可能获益；不支持泛化到所有 OVCF。",
+        "industry_summary": "VAPOUR 阳性；Buchbinder/INVEST 等 sham RCT 阴性或差异小。",
+        "industry": "VAPOUR 急性重痛 sham RCT 显示 14 天 NRS<4 为 44% vs 21%；但 Buchbinder 和 INVEST 等 sham 对照研究未支持常规泛化使用。",
+        "evidence_gap": "需要公司说明真实销售中急性重痛、MRI 责任椎体明确、保守治疗失败患者占比，以及是否有本产品临床数据。",
+        "position": "窄人群支持",
+        "support": "部分支持",
+        "action": "尽调先问患者选择标准，不能只看耗材销量。"
+      },
+      {
+        "claim": "微创并改善功能",
+        "manufacturer_claim": "厂家常将 PVP/PKP 叙述为微创、恢复快、改善活动能力。",
+        "manufacturer_evidence": "公司产品线与术式场景匹配，但公开资料需补产品级功能改善数据。",
+        "company_evidence_level": "部分公开",
+        "matrix_conclusion": "部分支持",
+        "matrix_summary": "开放标签研究支持短期功能改善；sham 对照下确定性下降。",
+        "industry_summary": "FREE 试验短期功能改善；期望效应和对照方式影响很大。",
+        "industry": "FREE 后凸成形试验显示 1 月 SF-36 PCS 改善 7.2 vs 2.0 分；但开放标签设计可能放大期望效应，sham 对照证据更谨慎。",
+        "evidence_gap": "需要公司提供按术式和材料分层的住院时间、下地时间、镇痛药使用和功能评分数据。",
+        "position": "跟随验证",
+        "support": "部分支持",
+        "action": "功能卖点可保留，但必须绑定窄人群和真实世界路径。"
+      },
+      {
+        "claim": "并发症少 / 骨水泥风险可控",
+        "manufacturer_claim": "厂家通常强调材料可控、微创安全、骨水泥弥散和操作便利。",
+        "manufacturer_evidence": "公开资料不足以证明本公司产品低渗漏或低严重并发症优于竞品。",
+        "company_evidence_level": "待复核",
+        "matrix_conclusion": "证据不足",
+        "matrix_summary": "微创不等于无风险；产品级安全台账是关键。",
+        "industry_summary": "骨水泥渗漏和低频重症事件需主动监测。",
+        "industry": "KAVIAR 等研究提示不同术式/材料可能影响骨水泥外渗，但低频严重事件需要更大真实世界样本和主动监测。",
+        "evidence_gap": "需要渗漏率、肺栓塞、神经压迫、感染、再手术和不良事件报告；最好按骨水泥型号、黏度和术者经验分层。",
+        "position": "未充分证明",
+        "support": "证据不足",
+        "action": "不要把“微创”当安全结论；先要安全台账。"
+      },
+      {
+        "claim": "适合多数压缩骨折",
+        "manufacturer_claim": "商业推广容易把椎体强化泛化为多数骨质疏松压缩骨折患者的解决方案。",
+        "manufacturer_evidence": "公开资料不能证明本产品适合广泛 OVCF；行业证据要求严格患者选择。",
+        "company_evidence_level": "证据不足",
+        "matrix_conclusion": "证据不足",
+        "matrix_summary": "泛化适应症是最大临床与支付风险。",
+        "industry_summary": "sham 对照证据不支持常规泛化使用。",
+        "industry": "多个 sham 对照研究提示常规椎体成形相对模拟操作获益有限；效果差异高度依赖症状时间窗、疼痛严重度和责任椎体确认。",
+        "evidence_gap": "需要公司销售和临床使用是否遵守窄适应症边界，是否存在过度治疗或支付合规风险。",
+        "position": "缺乏证据",
+        "support": "证据不足",
+        "action": "把适应症边界作为投资红线。"
+      },
+      {
+        "claim": "成熟耗材商业化",
+        "manufacturer_claim": "公司可依靠成熟耗材、渠道和老龄化需求形成稳定现金流。",
+        "manufacturer_evidence": "上市公司公开公告支持其在椎体强化方向具有业务基础；但需逐年拆分收入、毛利和集采影响。",
+        "company_evidence_level": "部分公开",
+        "matrix_conclusion": "部分支持",
+        "matrix_summary": "成熟赛道有需求，但价格和差异化决定投资质量。",
+        "industry_summary": "商业价值更多由招采价格、医院经济账和材料差异化决定。",
+        "industry": "椎体强化市场受老龄化和骨质疏松骨折驱动，但 DRG/DIP、耗材控费和集采价格会影响单例利润和推广强度。",
+        "evidence_gap": "需要分品类收入、毛利率、招采价格、渠道费用、医院端单例结余和复购/替换数据。",
+        "position": "尚待验证",
+        "support": "尚未证明",
+        "action": "尽调核心转向价格韧性和产品差异化。"
+      }
+    ],
+    "commercial_signals": [
+      {
+        "dimension": "医生推进意愿",
+        "summary": "急性重痛、责任椎体明确且保守治疗效果差的患者，医生更可能推进；泛化使用会遇到循证争议。",
+        "diligence_question": "真实使用中是否有明确 MRI 责任椎体、疼痛时间窗和保守治疗失败标准？"
+      },
+      {
+        "dimension": "医院采购意愿",
+        "summary": "耗材采购不依赖大型设备，但受 DRG/DIP、耗材价格和并发症风险影响。",
+        "diligence_question": "集采后价格、医院单例结余和科室使用量是否仍支持稳定采购？"
+      },
+      {
+        "dimension": "材料差异化",
+        "summary": "骨水泥黏度、可视化、弥散控制、球囊性能和工具便利性可能形成差异化。",
+        "diligence_question": "公司产品与 Kyphon、国产竞品相比有哪些可验证差异？"
+      },
+      {
+        "dimension": "支付与合规",
+        "summary": "适应症泛化会带来过度治疗、医保控费和临床路径风险。",
+        "diligence_question": "是否有医院端合理使用标准和术后骨质疏松管理闭环？"
+      }
+    ],
+    "policy_payment": [
+      {
+        "topic": "高值耗材控费",
+        "signal": "耗材价格和院端结余是关键变量。",
+        "risk": "若价格持续下行，低差异化产品利润空间会被压缩。"
+      },
+      {
+        "topic": "DRG/DIP",
+        "signal": "微创术式若不能减少住院天数或并发症，医院采用动力会受限。",
+        "risk": "单例经济账不清会影响医生和医院推广。"
+      },
+      {
+        "topic": "适应症合规",
+        "signal": "循证争议要求企业宣传更克制。",
+        "risk": "泛化宣传会放大医保和临床合规风险。"
+      }
+    ],
+    "diligence_requests": [
+      "椎体成形、后凸成形、骨水泥、球囊和工具包注册证清单",
+      "过去 3 年椎体相关产品分品类收入、毛利率和价格变化",
+      "集采/招采中标价格、区域覆盖和流标/降价情况",
+      "产品级骨水泥渗漏、肺栓塞、感染、神经压迫和再手术台账",
+      "头部医院病例选择标准、年手术量和真实使用反馈",
+      "与 Kyphon 及国产竞品的材料性能、价格和渠道对比",
+      "DRG/DIP 下单例收入、耗材成本、住院天数和医院结余模型",
+      "术后骨质疏松管理闭环、药物联动和复发骨折管理方案"
+    ],
+    "diligence_groups": [
+      {
+        "group": "产品证据",
+        "items": [
+          "注册证清单",
+          "材料差异化",
+          "本品临床数据"
+        ]
+      },
+      {
+        "group": "安全",
+        "items": [
+          "渗漏率",
+          "严重并发症",
+          "再手术台账"
+        ]
+      },
+      {
+        "group": "商业",
+        "items": [
+          "集采价格",
+          "毛利率",
+          "医院单例结余"
+        ]
+      },
+      {
+        "group": "合规",
+        "items": [
+          "适应症边界",
+          "过度治疗风险",
+          "医保控费"
+        ]
+      }
+    ],
+    "source_coverage": [
+      {
+        "source_type": "上市公司公告/年报",
+        "status": "已纳入入口",
+        "what_it_proves": "可核对凯利泰业务、收入、产品布局和风险披露。",
+        "what_it_cannot_prove": "不能替代产品注册证、医院真实使用和安全台账。",
+        "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300326&orgId=9900022227"
+      },
+      {
+        "source_type": "公司官网",
+        "status": "已纳入入口",
+        "what_it_proves": "可核对公司产品线和公开宣传口径。",
+        "what_it_cannot_prove": "不能证明真实临床获益或安全性优于竞品。",
+        "url": "https://www.kinetic.com.cn/"
+      },
+      {
+        "source_type": "PubMed/医学文献",
+        "status": "已纳入方向性证据",
+        "what_it_proves": "可核对 Buchbinder、INVEST、VAPOUR、FREE、KAVIAR 等关键研究。",
+        "what_it_cannot_prove": "行业研究不能直接证明凯利泰具体产品效果。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=vertebroplasty+kyphoplasty+osteoporotic+compression+fracture+randomized+trial"
+      },
+      {
+        "source_type": "NMPA/注册证",
+        "status": "待逐项复核",
+        "what_it_proves": "可核对注册证、适应症和产品型号。",
+        "what_it_cannot_prove": "注册证不能证明优效或商业质量。",
+        "url": "https://www.nmpa.gov.cn/"
+      }
+    ],
+    "source_notes": [
+      {
+        "label": "凯利泰公告入口",
+        "summary": "用于核对年报、产品业务和风险披露。",
+        "url": "https://www.cninfo.com.cn/new/disclosure/stock?stockCode=300326&orgId=9900022227"
+      },
+      {
+        "label": "椎体强化 PubMed 检索",
+        "summary": "用于持续补充 PVP/PKP sham RCT、FREE、KAVIAR 和 meta-analysis。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=vertebroplasty+kyphoplasty+osteoporotic+compression+fracture+randomized+trial"
+      }
+    ]
+  },
+  {
+    "target_id": "eli_lilly_tirzepatide",
+    "product_id": "tirzepatide_metabolic",
+    "display_name": "礼来替尔泊肽 Mounjaro / Zepbound",
+    "homepage_title": "礼来替尔泊肽｜VC/BD 初筛",
+    "homepage_verdict": "结论：疗效、适应症扩展和商业放量均为强信号；主要风险不在“有没有需求”，而在长期留存、支付可及性、供给、竞争和硬终点证明。",
+    "reference_note": "实名页面。公开资料参考 Lilly 年报/财报、FDA 标签、SURMOUNT/SURPASS/SURMOUNT-OSA 等公开研究；投资判断需持续复核最新标签、真实世界留存、价格和竞品格局。",
+    "company_profile": "Eli Lilly 是全球代谢药物龙头，替尔泊肽以 Mounjaro、Zepbound 等品牌进入 2 型糖尿病、肥胖和肥胖相关并发症治疗场景。",
+    "target_product": "Mounjaro / Zepbound（tirzepatide）",
+    "target_scope": "2 型糖尿病 / 肥胖 / 体重管理 / OSA 等肥胖相关并发症",
+    "investment_view": "强信号，继续深度尽调",
+    "evidence_portability": "RCT 强；长期商业变量需验证",
+    "industry_position": "全球领头产品",
+    "position_summary": "替尔泊肽具备强 RCT 疗效、标签扩展和商业放量信号；下一步尽调应从疗效转向长期维持、支付、供给和竞品防守。",
+    "proof_status": "公开强证据",
+    "company_evidence_status": "公开资料支持产品疗效和商业化强信号；投资级判断仍需持续更新销售、供应、真实世界留存和支付数据。",
+    "core_risk": "强疗效可能被长期停药反弹、胃肠道耐受性、支付压力、供应限制和同类竞争削弱。",
+    "one_liner": "礼来替尔泊肽不是早期科学可行性问题，而是全球爆款产品如何在长期慢病管理、支付和产能竞争中维持优势的问题。",
+    "upside": "若成立，最大 upside 是从降糖/减重单品扩展为肥胖相关慢病平台，覆盖糖尿病、OSA、心血管代谢和更多并发症场景。",
+    "proof": "SURMOUNT/SURPASS 等 RCT 支持显著减重和代谢改善；FDA 标签和 Lilly 财报支持商业化强信号。",
+    "gap": "长期硬终点、真实世界停药率、支付可及性、供应稳定性、价格战和同类竞品仍需持续跟踪。",
+    "kill_risk": "若长期留存差、支付方限制扩大、竞品疗效/给药便利性追平或产能无法匹配需求，估值确定性下降。",
+    "public_data_summary": [
+      {
+        "label": "疗效",
+        "value": "高确定性",
+        "note": "SURMOUNT-1 体重下降约 15-21%"
+      },
+      {
+        "label": "适应症",
+        "value": "持续扩展",
+        "note": "肥胖、糖尿病、OSA 等场景"
+      },
+      {
+        "label": "商业信号",
+        "value": "全球爆款",
+        "note": "Lilly 财报显示 Mounjaro/Zepbound 为核心增长产品"
+      },
+      {
+        "label": "数据结论",
+        "value": "强，但需跟踪",
+        "note": "留存、支付、供给和竞品是关键"
+      }
+    ],
+    "data_quality": {
+      "summary": "当前页面使用 Lilly 官方披露、FDA 标签和关键 RCT 证据。公开证据足以支持强产品 thesis，但真实世界长期留存、支付准入、价格、供应和竞品变化仍需动态跟踪。",
+      "verified": [
+        "SURMOUNT-1 支持显著减重，且剂量相关。",
+        "SURPASS 系列支持 HbA1c 和体重改善。",
+        "SURMOUNT-OSA 与 FDA 标签扩展支持肥胖相关并发症场景。",
+        "Lilly 官方财报/年报支持 Mounjaro 和 Zepbound 为核心增长产品。"
+      ],
+      "missing": [
+        "真实世界 12-24 个月留存率、停药率和复胖曲线。",
+        "不同支付方和国家的净价、折扣、医保/商保准入和预算冲击。",
+        "长期心血管、肾脏、死亡等硬终点证据更新。",
+        "产能、供给稳定性、仿制/生物类似或同类竞品影响。",
+        "中国市场注册、定价、渠道和本土 GLP-1/GIP 竞品格局。"
+      ]
+    },
+    "decision_cards": [
+      {
+        "label": "是否真有效",
+        "text": "体重、HbA1c、OSA 等关键终点是否持续强于竞品。"
+      },
+      {
+        "label": "是否真留存",
+        "text": "真实世界停药率、复胖、胃肠道反应和续方率。"
+      },
+      {
+        "label": "是否真付费",
+        "text": "医保/商保准入、净价、预算冲击和患者自费能力。"
+      },
+      {
+        "label": "如何被证伪",
+        "text": "留存差、支付受限、供应不足或竞品追平。"
+      }
+    ],
+    "decision_matrix": [
+      {
+        "claim": "接近手术级减重",
+        "manufacturer_claim": "Zepbound/Mounjaro 叙事强调显著体重下降和高比例深度减重。",
+        "manufacturer_evidence": "SURMOUNT-1 公开研究显示 72 周体重下降约 15.0%/19.5%/20.9% vs 3.1% placebo，且 ≥20% 减重比例显著提高。",
+        "company_evidence_level": "公开强信号",
+        "matrix_conclusion": "公开支持",
+        "matrix_summary": "减重疗效强且患者可感知；不能简单等同减重手术。",
+        "industry_summary": "RCT 高确定性支持体重下降；长期维持需另看。",
+        "industry": "SURMOUNT-1 等 RCT 支持大幅减重，但与手术相比仍需考虑长期维持、停药反弹、适应症和安全性。",
+        "evidence_gap": "需真实世界长期留存、停药反弹、不同 BMI/合并症人群效果和支付可及性。",
+        "position": "行业领头",
+        "support": "证据支持",
+        "action": "估值不能只看 72 周体重；要看留存和支付。"
+      },
+      {
+        "claim": "糖代谢和慢病入口",
+        "manufacturer_claim": "Mounjaro 强调血糖控制、体重下降和代谢综合获益。",
+        "manufacturer_evidence": "SURPASS-2 公开研究显示 HbA1c 下降约 -2.01%/-2.24%/-2.30%，并伴随体重下降。",
+        "company_evidence_level": "公开支持",
+        "matrix_conclusion": "公开支持",
+        "matrix_summary": "糖代谢证据强，使产品不只是美容减重。",
+        "industry_summary": "降糖和减重双终点方向一致。",
+        "industry": "SURPASS 系列与肥胖研究共同支持 HbA1c、体重和代谢风险改善，但跨适应症商业化需要分层建模。",
+        "evidence_gap": "需区分 2 型糖尿病、糖尿病前期、单纯肥胖和高危合并症人群的支付逻辑。",
+        "position": "公开支持",
+        "support": "证据支持",
+        "action": "优先锚定高代谢风险人群，而不是泛化大众减重。"
+      },
+      {
+        "claim": "适合长期体重管理",
+        "manufacturer_claim": "产品叙事将肥胖作为慢病管理入口，强调持续治疗价值。",
+        "manufacturer_evidence": "SURMOUNT-4 显示继续用药可维持/进一步减重，停药后安慰剂组明显反弹。",
+        "company_evidence_level": "部分公开",
+        "matrix_conclusion": "部分支持",
+        "matrix_summary": "持续治疗有效；真实世界留存和支付仍是核心变量。",
+        "industry_summary": "停药反弹提示慢病属性，不是短疗程生意。",
+        "industry": "SURMOUNT-4 week 36-88 中继续治疗组体重继续下降约 -5.5%，停药/安慰剂组反弹约 +14.0%。",
+        "evidence_gap": "需真实世界续方、停药原因、胃肠道耐受性、患者支付能力和复胖后的再启动数据。",
+        "position": "尚待验证",
+        "support": "部分支持",
+        "action": "商业模型必须按长期复购和停药率重算。"
+      },
+      {
+        "claim": "扩展到 OSA 等并发症",
+        "manufacturer_claim": "Zepbound 叙事从减重扩展到肥胖相关并发症治疗。",
+        "manufacturer_evidence": "SURMOUNT-OSA 支持 AHI 改善，FDA 已批准用于伴肥胖成人阻塞性睡眠呼吸暂停。",
+        "company_evidence_level": "公开支持",
+        "matrix_conclusion": "公开支持",
+        "matrix_summary": "OSA 适应症增强医学必要性和支付叙事。",
+        "industry_summary": "并发症适应症需逐个验证，不能无限外推。",
+        "industry": "SURMOUNT-OSA 试验支持 AHI 改善，例如试验 2 中约 -29.3 vs -5.5 events/hour；但每个并发症都需要独立终点和支付路径。",
+        "evidence_gap": "需跟踪 OSA 患者获益、CPAP 背景、医保/商保准入和专科处方动力。",
+        "position": "公开支持",
+        "support": "证据支持",
+        "action": "适应症扩展是 upside，但逐项建模，不做无差别平台外推。"
+      },
+      {
+        "claim": "全球爆款商业化",
+        "manufacturer_claim": "Lilly 将 Mounjaro/Zepbound 作为核心增长产品，强调强需求和持续扩产。",
+        "manufacturer_evidence": "Lilly 年报/财报公开披露 Mounjaro 和 Zepbound 为主要增长来源，销售快速放量。",
+        "company_evidence_level": "公开强信号",
+        "matrix_conclusion": "公开强信号",
+        "matrix_summary": "商业化强信号明确；风险转向供给、净价和竞争。",
+        "industry_summary": "GLP-1/GIP 赛道高景气，但竞争和支付压力上升。",
+        "industry": "肥胖和代谢药物赛道需求强，但 Novo、Amgen、Roche、国产 GLP-1/GIP 等竞争会影响价格、渠道和差异化。",
+        "evidence_gap": "需持续跟踪产能、缺货、净价折扣、医保/商保限制、竞品头对头和中国市场准入。",
+        "position": "行业领头",
+        "support": "公开强信号",
+        "action": "尽调重点从疗效转向商业防守和支付韧性。"
+      }
+    ],
+    "commercial_signals": [
+      {
+        "dimension": "医生推进意愿",
+        "summary": "内分泌、减重门诊、心血管代谢和睡眠医学医生推动意愿强。",
+        "diligence_question": "不同适应症的处方路径和专科教育是否清晰？"
+      },
+      {
+        "dimension": "患者偏好",
+        "summary": "可见体重下降带来强患者偏好，但注射、价格和胃肠道反应影响留存。",
+        "diligence_question": "真实世界 6/12/24 个月续方率和停药原因是什么？"
+      },
+      {
+        "dimension": "支付",
+        "summary": "高风险合并症人群更容易形成医学和支付合理性；低风险美容减重支付弱。",
+        "diligence_question": "各国家/支付方对 BMI、合并症和失败治疗的准入限制是什么？"
+      },
+      {
+        "dimension": "供应与竞争",
+        "summary": "产能、缺货、剂型便利性和竞品疗效会决定长期份额。",
+        "diligence_question": "扩产节奏、缺货数据、竞品头对头和口服/长效剂型威胁如何？"
+      }
+    ],
+    "policy_payment": [
+      {
+        "topic": "医保/商保准入",
+        "signal": "高 BMI 合并代谢风险、OSA、糖尿病等人群更有支付合理性。",
+        "risk": "预算冲击可能带来严格准入和续方限制。"
+      },
+      {
+        "topic": "药品供应",
+        "signal": "强需求下产能是商业化瓶颈之一。",
+        "risk": "缺货会影响医生信任、患者留存和市场份额。"
+      },
+      {
+        "topic": "竞品格局",
+        "signal": "同类 GLP-1/GIP、三靶点、口服小分子和国产竞品持续进入。",
+        "risk": "价格和疗效优势可能被压缩。"
+      }
+    ],
+    "diligence_requests": [
+      "Mounjaro/Zepbound 分品牌、分适应症、分区域销售和净价折扣",
+      "真实世界续方率、停药率、胃肠道不良反应和复胖数据",
+      "产能扩张、缺货、渠道库存和处方增长数据",
+      "医保/商保准入、BMI/合并症限制和续方条件",
+      "CVOT、肾脏、死亡、OSA、MASH 等硬终点和新适应症进展",
+      "与 semaglutide、retatrutide、CagriSema、国产 GLP-1/GIP 的竞争比较",
+      "中国市场注册、定价、医院/院外渠道和本土竞品策略"
+    ],
+    "diligence_groups": [
+      {
+        "group": "疗效",
+        "items": [
+          "SURMOUNT/SURPASS",
+          "硬终点",
+          "适应症扩展"
+        ]
+      },
+      {
+        "group": "留存",
+        "items": [
+          "停药率",
+          "胃肠道 AE",
+          "复胖"
+        ]
+      },
+      {
+        "group": "商业",
+        "items": [
+          "销售拆分",
+          "净价",
+          "供应"
+        ]
+      },
+      {
+        "group": "竞争",
+        "items": [
+          "头对头",
+          "新剂型",
+          "中国竞品"
+        ]
+      }
+    ],
+    "source_coverage": [
+      {
+        "source_type": "Lilly 年报/财报",
+        "status": "已纳入入口",
+        "what_it_proves": "可核对 Mounjaro/Zepbound 销售、增长、产能和风险披露。",
+        "what_it_cannot_prove": "不能直接证明真实世界长期留存或净价。",
+        "url": "https://investor.lilly.com/financial-information/annual-reports"
+      },
+      {
+        "source_type": "FDA 标签",
+        "status": "已纳入入口",
+        "what_it_proves": "可核对适应症、安全警示、禁忌证和常见不良反应。",
+        "what_it_cannot_prove": "不能证明支付准入、长期留存或竞品优势。",
+        "url": "https://pi.lilly.com/us/zepbound-uspi.pdf"
+      },
+      {
+        "source_type": "PubMed/关键 RCT",
+        "status": "已纳入方向性证据",
+        "what_it_proves": "可核对 SURMOUNT-1、SURPASS-2、SURMOUNT-4、SURMOUNT-OSA 等公开研究。",
+        "what_it_cannot_prove": "RCT 不能完全代表真实世界依从性、价格和留存。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=tirzepatide+SURMOUNT+SURPASS"
+      },
+      {
+        "source_type": "ClinicalTrials.gov",
+        "status": "已纳入入口",
+        "what_it_proves": "可跟踪进行中适应症和长期结局试验。",
+        "what_it_cannot_prove": "登记信息不等于发表结果。",
+        "url": "https://clinicaltrials.gov/search?term=tirzepatide"
+      }
+    ],
+    "source_notes": [
+      {
+        "label": "Lilly 年报入口",
+        "summary": "用于核对 Mounjaro/Zepbound 销售和风险披露。",
+        "url": "https://investor.lilly.com/financial-information/annual-reports"
+      },
+      {
+        "label": "Zepbound FDA 标签",
+        "summary": "用于核对适应症、安全性和不良反应。",
+        "url": "https://pi.lilly.com/us/zepbound-uspi.pdf"
+      },
+      {
+        "label": "Tirzepatide PubMed 检索",
+        "summary": "用于持续补充 SURMOUNT/SURPASS/SURMOUNT-OSA 证据。",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/?term=tirzepatide+SURMOUNT+SURPASS"
+      }
+    ]
+  }
+]

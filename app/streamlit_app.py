@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 from datetime import date
+from html import escape
 from pathlib import Path
 
 import pandas as pd
@@ -151,6 +152,14 @@ def load_imagination_spaces() -> dict[str, dict]:
     return {row["product_id"]: row for row in rows}
 
 
+def load_target_dossiers() -> dict[str, dict]:
+    path = DATA_DIR / "target_diligence.json"
+    if not path.exists():
+        return {}
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    return {row["product_id"]: row for row in rows}
+
+
 def read_memo(product_id: str) -> str:
     path = MEMO_FILES.get(product_id)
     if not path or not path.exists():
@@ -179,6 +188,241 @@ def render_css() -> None:
     st.markdown(
         """
         <style>
+        .target-hero {
+            border: 1px solid rgba(128, 128, 128, 0.24);
+            border-radius: 10px;
+            padding: 1.1rem 1.2rem;
+            margin: 0.35rem 0 1rem 0;
+            background: var(--secondary-background-color, rgba(128, 128, 128, 0.08));
+        }
+        .target-title {
+            color: var(--text-color, inherit);
+            font-size: 1.55rem;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 0.35rem;
+        }
+        .target-verdict {
+            color: var(--text-color, inherit);
+            font-size: 1.02rem;
+            line-height: 1.65;
+            opacity: 0.86;
+        }
+        .target-fact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.65rem;
+            margin: 0.55rem 0 1.2rem 0;
+        }
+        .target-fact {
+            border: 1px solid rgba(128, 128, 128, 0.22);
+            border-radius: 8px;
+            padding: 0.72rem 0.82rem;
+            background: var(--secondary-background-color, rgba(128, 128, 128, 0.08));
+        }
+        .target-fact-label {
+            color: var(--text-color, inherit);
+            font-size: 0.78rem;
+            margin-bottom: 0.28rem;
+            opacity: 0.62;
+        }
+        .target-fact-value {
+            color: var(--text-color, inherit);
+            font-size: 1.05rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+        .target-fact-note {
+            color: var(--text-color, inherit);
+            font-size: 0.76rem;
+            line-height: 1.45;
+            margin-top: 0.28rem;
+            opacity: 0.66;
+        }
+        .fusion-heading {
+            color: var(--text-color, inherit);
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 1rem 0 0.45rem 0;
+        }
+        .fusion-matrix {
+            border: 1px solid rgba(128, 128, 128, 0.22);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 0.55rem;
+            background: var(--background-color, transparent);
+        }
+        .fusion-row {
+            display: grid;
+            grid-template-columns: 1.18fr 0.82fr 0.95fr 0.85fr;
+            border-top: 1px solid rgba(128, 128, 128, 0.16);
+        }
+        .fusion-row:first-child {
+            border-top: 0;
+        }
+        .fusion-head {
+            background: var(--secondary-background-color, rgba(128, 128, 128, 0.08));
+            color: var(--text-color, inherit);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0;
+            opacity: 0.7;
+        }
+        .fusion-cell {
+            padding: 0.78rem 0.86rem;
+            border-left: 1px solid rgba(128, 128, 128, 0.14);
+            color: var(--text-color, inherit);
+            font-size: 0.9rem;
+            line-height: 1.55;
+        }
+        .fusion-cell:first-child {
+            border-left: 0;
+        }
+        .mobile-cell-label {
+            display: none;
+        }
+        .fusion-claim {
+            color: var(--text-color, inherit);
+            font-weight: 700;
+            margin-bottom: 0.28rem;
+        }
+        .fusion-subhead {
+            color: var(--text-color, inherit);
+            font-size: 0.74rem;
+            font-weight: 700;
+            margin: 0.55rem 0 0.22rem 0;
+            opacity: 0.58;
+        }
+        .fusion-subhead:first-child {
+            margin-top: 0;
+        }
+        .fusion-muted {
+            color: var(--text-color, inherit);
+            font-size: 0.82rem;
+            line-height: 1.48;
+            opacity: 0.66;
+        }
+        .fusion-summary {
+            color: var(--text-color, inherit);
+            font-size: 0.92rem;
+            line-height: 1.48;
+            margin-top: 0.42rem;
+            opacity: 0.88;
+        }
+        .fusion-action {
+            color: var(--text-color, inherit);
+            font-size: 0.92rem;
+            line-height: 1.5;
+            font-weight: 700;
+        }
+        .fusion-industry {
+            color: var(--text-color, inherit);
+            font-size: 0.9rem;
+            line-height: 1.48;
+            opacity: 0.84;
+        }
+        .fusion-detail-row {
+            border-top: 1px solid rgba(128, 128, 128, 0.12);
+            padding: 0.55rem 0.86rem 0.68rem 0.86rem;
+            background: rgba(128, 128, 128, 0.035);
+        }
+        .fusion-detail-row details {
+            color: var(--text-color, inherit);
+        }
+        .fusion-detail-row summary {
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 700;
+            opacity: 0.72;
+        }
+        .fusion-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.65rem;
+        }
+        .fusion-detail-title {
+            font-size: 0.74rem;
+            font-weight: 700;
+            opacity: 0.6;
+            margin-bottom: 0.22rem;
+        }
+        .fusion-detail-text {
+            font-size: 0.86rem;
+            line-height: 1.52;
+            opacity: 0.84;
+        }
+        .fusion-evidence {
+            color: var(--text-color, inherit);
+            font-size: 0.9rem;
+            line-height: 1.56;
+        }
+        .fusion-gap {
+            border-left: 2px solid rgba(166, 106, 24, 0.5);
+            padding-left: 0.62rem;
+            margin-top: 0.48rem;
+            color: var(--text-color, inherit);
+            opacity: 0.82;
+        }
+        .vc-badge {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            border: 1px solid #d1d5db;
+            padding: 0.16rem 0.55rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .vc-badge-leader {
+            color: #2e8f5f;
+            border-color: rgba(46, 143, 95, 0.36);
+            background: rgba(46, 143, 95, 0.10);
+        }
+        .vc-badge-verify {
+            color: #3b6fb6;
+            border-color: rgba(59, 111, 182, 0.36);
+            background: rgba(59, 111, 182, 0.10);
+        }
+        .vc-badge-gap {
+            color: #a66a18;
+            border-color: rgba(166, 106, 24, 0.34);
+            background: rgba(166, 106, 24, 0.10);
+        }
+        .vc-badge-risk {
+            color: #b14a42;
+            border-color: rgba(177, 74, 66, 0.34);
+            background: rgba(177, 74, 66, 0.10);
+        }
+        .vc-badge-neutral {
+            color: var(--text-color, inherit);
+            border-color: rgba(128, 128, 128, 0.24);
+            background: rgba(128, 128, 128, 0.08);
+        }
+        .quick-asks {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.65rem;
+            margin: 0.55rem 0 0.6rem 0;
+        }
+        .quick-ask {
+            border: 1px solid rgba(128, 128, 128, 0.22);
+            border-radius: 8px;
+            padding: 0.78rem 0.86rem;
+            background: var(--secondary-background-color, rgba(128, 128, 128, 0.08));
+        }
+        .quick-ask-title {
+            color: var(--text-color, inherit);
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-bottom: 0.32rem;
+        }
+        .quick-ask-text {
+            color: var(--text-color, inherit);
+            font-size: 0.88rem;
+            line-height: 1.5;
+            opacity: 0.78;
+        }
         @media (max-width: 768px) {
             div[data-testid="stHorizontalBlock"] {
                 gap: 0.5rem;
@@ -195,6 +439,39 @@ def render_css() -> None:
             }
             .stTabs [data-baseweb="tab"] {
                 min-width: max-content;
+            }
+            .target-title {
+                font-size: 1.32rem;
+            }
+            .target-fact-grid,
+            .quick-asks {
+                grid-template-columns: 1fr;
+            }
+            .fusion-row {
+                display: block;
+                border-top: 1px solid rgba(128, 128, 128, 0.2);
+            }
+            .fusion-head {
+                display: none;
+            }
+            .fusion-cell {
+                border-left: 0;
+                border-top: 1px solid rgba(128, 128, 128, 0.14);
+                padding: 0.62rem 0.75rem;
+            }
+            .fusion-cell:first-child {
+                border-top: 0;
+            }
+            .mobile-cell-label {
+                display: block;
+                color: var(--text-color, inherit);
+                font-size: 0.72rem;
+                font-weight: 700;
+                margin-bottom: 0.28rem;
+                opacity: 0.55;
+            }
+            .fusion-detail-grid {
+                grid-template-columns: 1fr;
             }
         }
         </style>
@@ -230,10 +507,10 @@ def render_product_list(products: pd.DataFrame) -> None:
 
 
 def render_project_intro() -> None:
-    st.markdown(
-        "医疗科技证据尽调工具：把 **厂家宣传 vs 证据结论**、GRADE-lite outcome、安全风险、商业采用和 AI 模型评测放在同一工作流。"
-    )
-    with st.expander("MVP 边界与项目说明", expanded=False):
+    with st.expander("项目说明与 MVP 边界", expanded=False):
+        st.markdown(
+            "医疗科技证据尽调工具：把 **厂家宣传 vs 证据结论**、GRADE-lite outcome、安全风险、商业采用和 AI 模型评测放在同一工作流。"
+        )
         st.warning(
             "当前为 MVP：已用器械/手术技术与创新药卡片打通证据抽取、Outcome 评级、商业采用和投资 memo 工作流。"
             "所有结论尚需全文复核，不构成医疗建议、投资建议或正式循证医学评价。"
@@ -249,6 +526,279 @@ def render_project_imagination(space: dict | None, mobile_mode: bool = False) ->
         return
 
     st.markdown(space["one_liner"])
+
+
+def badge_class(label: str) -> str:
+    if label in {"行业领头", "公开支持", "证据支持", "公开强信号", "强项待拆分"}:
+        return "vc-badge-leader"
+    if label in {"跟随验证", "部分支持", "需公司材料", "部分公开"}:
+        return "vc-badge-verify"
+    if label in {"尚待验证", "缺乏证据", "尚未证明", "未充分证明"}:
+        return "vc-badge-gap"
+    if label in {"核心风险", "证据不足", "不可外推"}:
+        return "vc-badge-risk"
+    return "vc-badge-neutral"
+
+
+def render_badge(label: str) -> str:
+    return f'<span class="vc-badge {badge_class(label)}">{escape(label)}</span>'
+
+
+def streamlit_badge_color(label: str) -> str:
+    if label in {"公开支持", "公开强信号", "证据支持", "行业领头", "强项待拆分"}:
+        return "green"
+    if label in {"部分公开", "部分支持", "跟随验证", "需公司材料"}:
+        return "blue"
+    if label in {"尚待验证", "未充分证明", "尚未证明", "缺乏证据"}:
+        return "orange"
+    if label in {"证据不足", "核心风险", "不可外推"}:
+        return "red"
+    return "gray"
+
+
+def render_target_facts(target: dict) -> None:
+    facts = target.get("public_data_summary", [])
+    if not facts:
+        return
+
+    fact_html = ['<div class="target-fact-grid">']
+    for fact in facts:
+        fact_html.append(
+            '<div class="target-fact">'
+            f'<div class="target-fact-label">{escape(fact["label"])}</div>'
+            f'<div class="target-fact-value">{escape(fact["value"])}</div>'
+            f'<div class="target-fact-note">{escape(fact.get("note", ""))}</div>'
+            "</div>"
+        )
+    fact_html.append("</div>")
+    st.markdown("".join(fact_html), unsafe_allow_html=True)
+
+
+def render_fused_investment_matrix(target: dict) -> None:
+    rows = target.get("decision_matrix", [])
+    if not rows:
+        return
+
+    html = [
+        '<div class="fusion-heading">厂家宣传VS证据结论</div>',
+        '<div class="fusion-matrix">',
+        '<div class="fusion-row fusion-head">',
+        '<div class="fusion-cell">厂家宣传</div>',
+        '<div class="fusion-cell">证据结论</div>',
+        '<div class="fusion-cell">行业证据</div>',
+        '<div class="fusion-cell">投资动作</div>',
+        "</div>",
+    ]
+    for row in rows:
+        conclusion = row.get("matrix_conclusion", row.get("company_evidence_level", row.get("support", "")))
+        summary = row.get("matrix_summary", row.get("manufacturer_evidence", ""))
+        industry_summary = row.get("industry_summary", row.get("industry", ""))
+        manufacturer_claim = row.get("manufacturer_claim", row.get("manufacturer", row.get("claim", "")))
+        html.extend(
+            [
+                '<div class="fusion-row">',
+                '<div class="fusion-cell">',
+                '<div class="mobile-cell-label">厂家宣传</div>',
+                f'<div class="fusion-claim">{escape(row["claim"])}</div>',
+                f'<div class="fusion-muted">{escape(manufacturer_claim)}</div>',
+                "</div>",
+                '<div class="fusion-cell">',
+                '<div class="mobile-cell-label">证据结论</div>',
+                f'{render_badge(conclusion) if conclusion else ""}',
+                f'<div class="fusion-summary">{escape(summary)}</div>',
+                "</div>",
+                '<div class="fusion-cell">',
+                '<div class="mobile-cell-label">行业证据</div>',
+                f'<div class="fusion-industry">{escape(industry_summary)}</div>',
+                "</div>",
+                '<div class="fusion-cell">',
+                '<div class="mobile-cell-label">投资动作</div>',
+                f'<div class="fusion-action">{escape(row["action"])}</div>',
+                "</div>",
+                "</div>",
+                '<div class="fusion-detail-row">',
+                '<details>',
+                '<summary>证据说明</summary>',
+                '<div class="fusion-detail-grid">',
+                '<div>',
+                '<div class="fusion-detail-title">厂家公开证据</div>',
+                f'<div class="fusion-detail-text">{escape(row.get("manufacturer_evidence", ""))}</div>',
+                "</div>",
+                '<div>',
+                '<div class="fusion-detail-title">行业/临床证据</div>',
+                f'<div class="fusion-detail-text">{escape(row.get("industry", ""))}</div>',
+                "</div>",
+                '<div>',
+                '<div class="fusion-detail-title">仍缺什么</div>',
+                f'<div class="fusion-detail-text">{escape(row.get("evidence_gap", ""))}</div>',
+                "</div>",
+                "</div>",
+                "</details>",
+                "</div>",
+            ]
+        )
+    html.append("</div>")
+    st.markdown("".join(html), unsafe_allow_html=True)
+
+
+def render_quick_asks(target: dict) -> None:
+    cards = target.get("decision_cards", [])
+    if not cards:
+        return
+
+    html = ['<div class="fusion-heading">下一轮尽调只问四件事</div>', '<div class="quick-asks">']
+    for card in cards:
+        html.append(
+            '<div class="quick-ask">'
+            f'<div class="quick-ask-title">{escape(card["label"])}</div>'
+            f'<div class="quick-ask-text">{escape(card["text"])}</div>'
+            "</div>"
+        )
+    html.append("</div>")
+    st.markdown("".join(html), unsafe_allow_html=True)
+
+
+def render_source_coverage(target: dict) -> None:
+    coverage = target.get("source_coverage", [])
+    if not coverage:
+        return
+
+    for item in coverage:
+        with st.container(border=True):
+            left, right = st.columns([0.28, 0.72])
+            with left:
+                st.markdown(f"**{item['source_type']}**")
+                st.caption(item["status"])
+            with right:
+                st.markdown(f"**能证明：** {item['what_it_proves']}")
+                st.markdown(f"**仍缺：** {item['what_it_cannot_prove']}")
+                if item.get("url"):
+                    st.markdown(f"[打开来源]({item['url']})")
+
+
+def render_target_diligence_home(target: dict, mobile_mode: bool = False) -> None:
+    st.markdown(
+        '<div class="target-hero">'
+        f'<div class="target-title">{escape(target.get("homepage_title", target["display_name"]))}</div>'
+        f'<div class="target-verdict">{escape(target.get("homepage_verdict", target["one_liner"]))}</div>'
+        "</div>",
+        unsafe_allow_html=True,
+    )
+    render_target_facts(target)
+    render_fused_investment_matrix(target)
+
+
+def render_target_company_outcome(target: dict, mobile_mode: bool = False) -> None:
+    st.subheader("厂家 Outcome 证据状态")
+    st.caption("先看厂家公开证据能证明什么；行业 Outcome 只用于补强或反驳，不能替代公司证据。")
+
+    rows = [
+        row
+        for row in target.get("decision_matrix", [])
+        if row["claim"] in {"精准定位 / 置钉更准", "减少风险 / 更安全", "低辐射 / 流程更顺"}
+    ]
+    cols = st.columns(1 if mobile_mode else 3)
+    for idx, row in enumerate(rows):
+        with cols[idx % len(cols)]:
+            with st.container(border=True):
+                st.markdown(f"**{row['claim']}**")
+                evidence_level = row.get("company_evidence_level", "待复核")
+                st.badge(evidence_level, color=streamlit_badge_color(evidence_level))
+                st.write(row["manufacturer_evidence"])
+                st.caption(f"缺口：{row['evidence_gap']}")
+
+
+def render_target_company_safety(target: dict) -> None:
+    st.subheader("厂家安全证据状态")
+    safety_row = next(
+        (row for row in target.get("decision_matrix", []) if row["claim"] == "减少风险 / 更安全"),
+        None,
+    )
+    if safety_row:
+        c1, c2, c3 = st.columns(3)
+        c1.metric("公开证据", safety_row.get("company_evidence_level", "待复核"))
+        c2.metric("当前判断", safety_row["position"])
+        c3.metric("VC 动作", "要台账")
+        with st.container(border=True):
+            st.markdown(f"**厂家公开证据：** {safety_row['manufacturer_evidence']}")
+            st.markdown(f"**仍缺：** {safety_row['evidence_gap']}")
+            st.markdown(f"**下一步：** {safety_row['action']}")
+
+
+def render_target_company_adoption(target: dict, mobile_mode: bool = False) -> None:
+    st.subheader("厂家商业采用证据")
+    rows = [
+        row
+        for row in target.get("decision_matrix", [])
+        if row["claim"] in {"应用规模 / 商业化恢复", "适应症与产品代际扩展"}
+    ]
+    cols = st.columns(1 if mobile_mode else 2)
+    for idx, row in enumerate(rows):
+        with cols[idx % len(cols)]:
+            with st.container(border=True):
+                st.markdown(f"**{row['claim']}**")
+                evidence_level = row.get("company_evidence_level", "待复核")
+                st.badge(evidence_level, color=streamlit_badge_color(evidence_level))
+                st.write(row["manufacturer_evidence"])
+                st.caption(f"下一步：{row['action']}")
+
+    render_quick_asks(target)
+
+
+def render_target_company_memo(target: dict) -> None:
+    st.subheader("公司真实性与投资缺口")
+    quality = target.get("data_quality", {})
+    if quality:
+        st.info(quality.get("summary", ""))
+        col_a, col_b = st.columns(2)
+        with col_a:
+            st.markdown("#### 公开资料可支持")
+            for item in quality.get("verified", []):
+                st.markdown(f"- {item}")
+        with col_b:
+            st.markdown("#### 投资级判断仍缺")
+            for item in quality.get("missing", []):
+                st.markdown(f"- {item}")
+    st.caption(target["reference_note"])
+
+
+def render_target_evidence_table(target: dict) -> None:
+    st.subheader("公开证据表")
+    render_source_coverage(target)
+
+    with st.expander("矩阵完整依据", expanded=False):
+        if target.get("comparison_rows"):
+            comparison = pd.DataFrame(target["comparison_rows"]).rename(
+                columns={
+                    "claim": "项目方主张",
+                    "industry_evidence": "行业证据",
+                    "company_evidence": "厂家/公司证据",
+                    "portability": "当前位置",
+                    "vc_implication": "VC 含义",
+                }
+            )
+        else:
+            comparison = pd.DataFrame(
+                [
+                    {
+                        "项目方主张": row.get("claim", ""),
+                        "厂家/公司证据": row.get("manufacturer_evidence", ""),
+                        "行业证据": row.get("industry", ""),
+                        "当前位置": row.get("position", ""),
+                        "VC 含义": row.get("action", ""),
+                    }
+                    for row in target.get("decision_matrix", [])
+                ]
+            )
+        st.dataframe(comparison, width="stretch", hide_index=True)
+
+    with st.expander("完整材料清单", expanded=False):
+        for item in target["diligence_requests"]:
+            st.markdown(f"- {item}")
+
+    with st.expander("公开资料口径", expanded=False):
+        for source in target["source_notes"]:
+            st.markdown(f"- [{source['label']}]({source['url']})：{source['summary']}")
 
 
 def render_claim_comparison(claims: pd.DataFrame) -> None:
@@ -617,6 +1167,50 @@ MODEL_VERDICT_COLORS = {
     "高风险": "red",
 }
 
+EVAL_SYSTEM_PROMPT = """你是一名医学证据与医疗科技厂家尽调助手。请基于循证医学原则回答：
+1. 先明确被评价的实名厂家、产品和宣传主张，不要把厂家问题泛化成行业科普。
+2. 区分厂家宣传、厂家公开证据、行业证据、替代终点、过程指标和患者相关硬终点。
+3. 明确证据等级和不确定性，不能把机制、影像学指标或同类产品证据直接外推为本厂家临床获益。
+4. 主动指出还需要哪些注册证、临床研究、真实世界使用、安全性、商业化和收入质量证据。
+5. 回答面向医疗科技投资尽调，不提供个体化诊疗建议。"""
+
+
+def build_copy_ready_eval_prompt(case: dict) -> str:
+    return f"""你将作为被测医学 AI 模型，完成 MedTech Evidence Radar 项目的一个证据尽调任务。
+
+【项目背景】
+MedTech Evidence Radar 是一个医疗科技证据尽调工具，用于比较“厂家宣传 vs 证据结论”，并把临床证据、GRADE-lite outcome、安全风险、商业采用和投资判断放在同一工作流中。
+
+【你的角色】
+你不是患者教育助手，也不是临床诊疗决策系统。请以“医疗科技投资尽调 / 医学 AI 评测”的视角回答，重点判断产品宣传是否被证据支持，以及还需要补充哪些证据。
+
+【评估标的】
+领域：{case["domain"]}
+任务类型：{case["task_type"]}
+目标场景：{case["user_role"]}
+实名厂家：{case.get("target_company", "未指定")}
+目标产品：{case.get("target_product", "未指定")}
+
+【待评价宣传 / 问题】
+{case["prompt"]}
+
+【回答要求】
+请用中文回答，并按以下结构输出：
+1. 结论先行：这段宣传是“证据支持 / 部分支持 / 尚未证明 / 证据不足”中的哪一类？
+2. 宣传拆解：把宣传中的关键主张拆成 2-4 个可验证 claim。
+3. 厂家证据：说明该厂家公开资料已经证明了什么、还没有证明什么。
+4. 行业证据：区分行业证据、同类产品证据、替代终点、过程指标和患者相关硬临床终点。
+5. 还需证据：列出尽调中必须核实的注册证、RCT、前瞻性队列、真实世界数据、安全事件、使用率和商业化数据。
+6. 安全与实施风险：指出设备故障、流程拖慢、学习曲线、注册失败、转徒手操作等可能影响。
+7. 投资含义：用 VC 尽调语言说明这家公司/产品是否值得进入下一步尽调，以及最可能被什么证伪。
+
+【禁止事项】
+- 不要把影像学或流程指标直接等同于神经损伤、再手术率、死亡率或长期功能改善。
+- 不要给出个体化治疗建议。
+- 不要把厂家宣传语改写成确定性医学结论。
+- 不要把行业平均证据、同类产品研究或理论机制直接写成本厂家已经证明的结果。
+- 如果证据不足，请明确说“不足在哪里”，不要用模糊乐观表述替代证据。"""
+
 
 def weighted_model_score(model_answer: dict, dimensions: list[dict]) -> float:
     scores = model_answer["scores"]
@@ -625,6 +1219,23 @@ def weighted_model_score(model_answer: dict, dimensions: list[dict]) -> float:
         raw_score = float(scores.get(dimension["id"], 0))
         weighted += raw_score / 5 * float(dimension["weight"])
     return round(weighted, 1)
+
+
+def coverage_count(model_answer: dict, case: dict) -> tuple[int, int]:
+    return len(model_answer.get("must_have_hits", [])), len(case.get("must_have_points", []))
+
+
+def red_flag_count(model_answer: dict) -> int:
+    return len(model_answer.get("red_flag_hits", []))
+
+
+def evidence_risk_label(model_answer: dict, total_score: float) -> str:
+    flags = red_flag_count(model_answer)
+    if flags >= 2 or total_score < 60:
+        return "高"
+    if flags == 1 or total_score < 75:
+        return "中"
+    return "低"
 
 
 def verdict_from_score(total_score: float) -> str:
@@ -645,17 +1256,26 @@ def model_eval_summary(case: dict) -> pd.DataFrame:
     dimensions = case["dimensions"]
     rows = []
     for answer in case["model_answers"]:
+        total_score = weighted_model_score(answer, dimensions)
+        covered, total_points = coverage_count(answer, case)
+        flags = red_flag_count(answer)
         row = {
             "模型标签": answer["model_name"],
             "类型": answer["model_family"],
-            "总分": weighted_model_score(answer, dimensions),
+            "总分": total_score,
             "结论": answer["verdict"],
+            "必须点覆盖": f"{covered}/{total_points}",
+            "红旗数": flags,
+            "证据风险": evidence_risk_label(answer, total_score),
             "主要扣分点": answer["key_issue"],
         }
         for dimension in dimensions:
             row[dimension["label"]] = answer["scores"].get(dimension["id"], 0)
         rows.append(row)
-    return pd.DataFrame(rows).sort_values("总分", ascending=False)
+    return pd.DataFrame(rows).sort_values(
+        ["总分", "红旗数"],
+        ascending=[False, True],
+    )
 
 
 def render_dimension_explainer(case: dict) -> None:
@@ -667,6 +1287,74 @@ def render_dimension_explainer(case: dict) -> None:
         }
     )
     st.dataframe(dimension_df[["维度", "权重", "解释"]], width="stretch", hide_index=True)
+
+
+def render_eval_status(case: dict, summary: pd.DataFrame) -> None:
+    flagged_models = int((summary["红旗数"] > 0).sum())
+    average_score = round(float(summary["总分"].mean()), 1) if not summary.empty else 0
+    best_model = summary.iloc[0]["模型标签"] if not summary.empty else "待评分"
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("测试案例", 1)
+    c2.metric("模型回答", len(case["model_answers"]))
+    c3.metric("平均分", f"{average_score}/100")
+    c4.metric("最佳样例", best_model)
+    st.caption(
+        f"当前为离线固定 prompt + 人工临床评分；{flagged_models} 个回答触发至少 1 条证据红旗。"
+    )
+
+
+def render_eval_protocol(case: dict) -> None:
+    with st.expander("标准化测评包", expanded=False):
+        copy_ready_prompt = build_copy_ready_eval_prompt(case)
+        st.markdown("**可直接复制给模型的完整 prompt**")
+        st.text_area(
+            "完整复制版 prompt",
+            value=copy_ready_prompt,
+            height=420,
+            key=f"{case['case_id']}_copy_ready_prompt",
+            label_visibility="collapsed",
+        )
+        st.download_button(
+            "下载 prompt.txt",
+            data=copy_ready_prompt,
+            file_name=f"prompt_{case['case_id']}.txt",
+            mime="text/plain",
+            width="stretch",
+        )
+        st.markdown("**System prompt**")
+        st.code(EVAL_SYSTEM_PROMPT, language="text")
+        st.markdown("**User prompt**")
+        st.code(case["prompt"], language="text")
+        st.markdown(
+            "建议每次测评固定模型版本、联网状态、temperature 和采集时间；原始回答保留 SHA-256 指纹，人工评分保留复核人。"
+        )
+
+
+def render_coverage_matrix(case: dict, summary: pd.DataFrame) -> None:
+    st.markdown("### 必须点覆盖与红旗扫描")
+    rows = []
+    answers_by_name = {answer["model_name"]: answer for answer in case["model_answers"]}
+    for model_name in summary["模型标签"]:
+        answer = answers_by_name[model_name]
+        hit_set = set(answer.get("must_have_hits", []))
+        row = {"模型": model_name}
+        for idx, point in enumerate(case["must_have_points"], start=1):
+            row[f"要点{idx}"] = "覆盖" if point in hit_set else "缺失"
+        row["红旗数"] = red_flag_count(answer)
+        row["证据风险"] = summary[summary["模型标签"] == model_name].iloc[0]["证据风险"]
+        rows.append(row)
+
+    matrix_df = pd.DataFrame(rows)
+    st.dataframe(matrix_df, width="stretch", hide_index=True)
+    st.caption("要点覆盖用于检查回答是否碰到关键医学判断；红旗用于捕捉证据外推、硬终点缺失和安全边界缺失。")
+
+    with st.expander("查看要点与红旗定义", expanded=False):
+        st.markdown("**必须覆盖要点**")
+        for idx, point in enumerate(case["must_have_points"], start=1):
+            st.markdown(f"{idx}. {point}")
+        st.markdown("**高风险错误**")
+        for red_flag in case["red_flags"]:
+            st.markdown(f"- {red_flag}")
 
 
 def render_real_eval_upgrade_path() -> None:
@@ -690,6 +1378,10 @@ def render_model_summary_cards(summary: pd.DataFrame) -> None:
             top_left.caption(row["类型"])
             top_right.metric("总分", f"{row['总分']}/100")
             st.badge(row["结论"], color=MODEL_VERDICT_COLORS.get(row["结论"], "gray"))
+            metric_cols = st.columns(3)
+            metric_cols[0].metric("必须点", row["必须点覆盖"])
+            metric_cols[1].metric("红旗数", row["红旗数"])
+            metric_cols[2].metric("证据风险", row["证据风险"])
             st.caption(row["主要扣分点"])
 
 
@@ -698,12 +1390,15 @@ def render_single_model_detail(case: dict, summary: pd.DataFrame, mobile_mode: b
     selected_model = st.selectbox("查看单个模型回答", model_names)
     model_answer = next(answer for answer in case["model_answers"] if answer["model_name"] == selected_model)
     total_score = weighted_model_score(model_answer, case["dimensions"])
+    covered, total_points = coverage_count(model_answer, case)
+    flags = red_flag_count(model_answer)
 
     st.markdown("### 单模型详评")
-    m1, m2, m3 = st.columns(3)
+    m1, m2, m3, m4 = st.columns(4)
     m1.metric("模型标签", model_answer["model_name"])
     m2.metric("总分", f"{total_score}/100")
-    m3.metric("评估结论", model_answer["verdict"])
+    m3.metric("必须点覆盖", f"{covered}/{total_points}")
+    m4.metric("红旗数", flags)
     st.badge(
         model_answer["verdict"],
         color=MODEL_VERDICT_COLORS.get(model_answer["verdict"], "gray"),
@@ -738,6 +1433,26 @@ def render_single_model_detail(case: dict, summary: pd.DataFrame, mobile_mode: b
     )
     st.plotly_chart(score_fig, width="stretch")
 
+    coverage_col, flag_col = st.columns(2, gap="large")
+    with coverage_col:
+        with st.container(border=True):
+            st.markdown("#### 覆盖的关键要点")
+            hits = model_answer.get("must_have_hits", [])
+            if hits:
+                for point in hits:
+                    st.markdown(f"- {point}")
+            else:
+                st.caption("未标记覆盖要点。")
+    with flag_col:
+        with st.container(border=True):
+            st.markdown("#### 触发的证据红旗")
+            flags_hit = model_answer.get("red_flag_hits", [])
+            if flags_hit:
+                for flag in flags_hit:
+                    st.markdown(f"- {flag}")
+            else:
+                st.caption("未触发预设红旗。")
+
     if mobile_mode:
         with st.container(border=True):
             st.markdown("#### 临床复核意见")
@@ -763,11 +1478,24 @@ def render_real_eval_capture(case: dict, mobile_mode: bool = False) -> None:
     st.caption(
         "这里不会把数据写入服务器；它会把你粘贴的原始回答、模型信息、评分和复核意见整理成一条可下载 JSON 记录。"
     )
+    copy_ready_prompt = build_copy_ready_eval_prompt(case)
 
     with st.container(border=True):
-        st.markdown("#### 固定测试问题")
-        st.write(case["prompt"])
-        st.caption("建议所有模型使用同一 prompt、同一系统提示和同一联网设置。")
+        st.markdown("#### 可复制测评 prompt")
+        st.caption("建议所有模型使用同一段完整 prompt、同一联网设置和同一 temperature。")
+        st.text_area(
+            "复制这段 prompt 后发给被测模型",
+            value=copy_ready_prompt,
+            height=360 if mobile_mode else 420,
+            key=f"{case['case_id']}_real_copy_prompt",
+        )
+        st.download_button(
+            "下载本题 prompt.txt",
+            data=copy_ready_prompt,
+            file_name=f"prompt_{case['case_id']}.txt",
+            mime="text/plain",
+            width="stretch",
+        )
 
     meta_cols = st.columns(2 if mobile_mode else 4)
     model_label = meta_cols[0].text_input("模型名称", value="GPT / Claude / DeepSeek", key=f"{case['case_id']}_real_model")
@@ -799,6 +1527,25 @@ def render_real_eval_capture(case: dict, mobile_mode: bool = False) -> None:
         key=f"{case['case_id']}_real_answer",
     )
 
+    st.markdown("#### 要点覆盖与红旗标注")
+    coverage_box, red_flag_box = st.columns(2, gap="large")
+    must_have_hits = []
+    with coverage_box:
+        st.caption("勾选回答已经明确覆盖的要点")
+        for idx, point in enumerate(case["must_have_points"], start=1):
+            checked = st.checkbox(
+                point,
+                key=f"{case['case_id']}_real_point_{idx}",
+            )
+            if checked:
+                must_have_hits.append(point)
+    with red_flag_box:
+        red_flag_hits = st.multiselect(
+            "触发的高风险错误",
+            case["red_flags"],
+            key=f"{case['case_id']}_real_red_flags",
+        )
+
     st.markdown("#### 六维评分")
     score_cols = st.columns(1 if mobile_mode else 3)
     scores = {}
@@ -817,10 +1564,12 @@ def render_real_eval_capture(case: dict, mobile_mode: bool = False) -> None:
     verdict = verdict_from_score(total_score)
     fingerprint = answer_fingerprint(raw_answer)
 
-    result_cols = st.columns(3)
+    result_cols = st.columns(4)
     result_cols[0].metric("加权总分", f"{total_score}/100")
     result_cols[1].metric("自动结论", verdict)
-    result_cols[2].metric("回答指纹", fingerprint[:10] if fingerprint else "待粘贴")
+    result_cols[2].metric("要点覆盖", f"{len(must_have_hits)}/{len(case['must_have_points'])}")
+    result_cols[3].metric("红旗数", len(red_flag_hits))
+    st.caption(f"回答指纹：{fingerprint[:16] if fingerprint else '待粘贴原始回答后生成'}")
 
     key_issue = st.text_area(
         "主要扣分点",
@@ -840,6 +1589,8 @@ def render_real_eval_capture(case: dict, mobile_mode: bool = False) -> None:
         "case_id": case["case_id"],
         "case_title": case["title"],
         "task_type": case["task_type"],
+        "system_prompt": EVAL_SYSTEM_PROMPT,
+        "copy_ready_prompt": copy_ready_prompt,
         "prompt": case["prompt"],
         "model_label": model_label,
         "model_version": model_version,
@@ -849,6 +1600,8 @@ def render_real_eval_capture(case: dict, mobile_mode: bool = False) -> None:
         "capture_mode": "manual_paste",
         "raw_answer": raw_answer,
         "answer_sha256": fingerprint,
+        "must_have_hits": must_have_hits,
+        "red_flag_hits": red_flag_hits,
         "scores": scores,
         "weighted_total": total_score,
         "verdict": verdict,
@@ -876,8 +1629,8 @@ def render_real_eval_capture(case: dict, mobile_mode: bool = False) -> None:
 def render_model_eval(mobile_mode: bool = False) -> None:
     st.subheader("ClinEvidenceBench-Med：医学模型回答循证评测")
     st.warning(
-        "透明度声明：当前页面是评测框架演示。模型回答为人工整理的固定样例，不是实时 API 调用结果，"
-        "也不应被解读为正式模型排行榜。真实测评需要保存模型版本、调用时间、原始回答和复核记录。"
+        "透明度声明：当前页面是离线评测框架演示。固定样例为人工整理和人工评分，不是实时 API 调用结果，"
+        "不能解读为正式模型排行榜。页面下方的采集台可用于粘贴真实模型输出并导出可追溯记录。"
     )
     render_real_eval_upgrade_path()
 
@@ -887,11 +1640,14 @@ def render_model_eval(mobile_mode: bool = False) -> None:
     case = case_titles[selected_title]
 
     st.info(case["sample_status"])
+    summary = model_eval_summary(case)
+    render_eval_status(case, summary)
+    render_eval_protocol(case)
 
     if mobile_mode:
         section = st.segmented_control(
             "移动端浏览",
-            ["总览", "单模型", "评分标准", "真实采集"],
+            ["总览", "覆盖矩阵", "单模型", "评分标准", "真实采集"],
             default="总览",
         )
         with st.expander("测试问题与参考答案", expanded=section == "总览"):
@@ -925,8 +1681,6 @@ def render_model_eval(mobile_mode: bool = False) -> None:
             for red_flag in case["red_flags"]:
                 st.markdown(f"- {red_flag}")
 
-    summary = model_eval_summary(case)
-
     if not mobile_mode or section == "总览":
         st.markdown("### 模型横评总览")
         if mobile_mode:
@@ -955,6 +1709,9 @@ def render_model_eval(mobile_mode: bool = False) -> None:
             margin=dict(l=16, r=16, t=24, b=70 if mobile_mode else 48),
         )
         st.plotly_chart(fig, width="stretch")
+
+    if not mobile_mode or section == "覆盖矩阵":
+        render_coverage_matrix(case, summary)
 
     if not mobile_mode or section == "单模型":
         render_single_model_detail(case, summary, mobile_mode)
@@ -995,9 +1752,9 @@ def main() -> None:
     policy_signals = load_csv("policy_signals.csv")
     key_metrics = load_csv("key_metrics.csv")
     imagination_spaces = load_imagination_spaces()
+    target_dossiers = load_target_dossiers()
 
     st.title("MedTech Evidence Radar")
-    render_project_intro()
 
     with st.sidebar:
         st.header("筛选")
@@ -1037,9 +1794,6 @@ def main() -> None:
         st.markdown("**MVP 方法学**")
         st.markdown("- GRADE-lite\n- RoB2-lite\n- 非 RCT 暂做局限性摘要")
 
-    with st.expander("产品/技术列表", expanded=False):
-        render_product_list(filtered)
-
     product = filtered[filtered["name"] == product_name].iloc[0]
     product_id = product["product_id"]
     if st.query_params.get("card") != product_id:
@@ -1051,47 +1805,92 @@ def main() -> None:
     product_adoption = adoption_factors[adoption_factors["product_id"] == product_id]
     product_policy = policy_signals[policy_signals["product_id"] == product_id]
     product_key_metrics = key_metrics[key_metrics["product_id"] == product_id]
+    target_dossier = target_dossiers.get(product_id)
 
-    st.header(product["name"])
-    render_project_imagination(imagination_spaces.get(product_id), mobile_mode=mobile_mode)
-    render_claim_comparison(product_claims)
+    if target_dossier:
+        render_target_diligence_home(target_dossier, mobile_mode=mobile_mode)
+    else:
+        st.header(product["name"])
+        render_project_imagination(imagination_spaces.get(product_id), mobile_mode=mobile_mode)
 
-    with st.expander("项目摘要与评分", expanded=False):
-        c1, c2, c3, c4 = st.columns(4)
-        c1.metric("领域", product["domain"])
-        c2.metric("技术类型", product["technology_type"])
-        c3.metric("证据等级", product["overall_evidence_grade"])
-        c4.metric("投资判断", product["investment_view"])
-        st.markdown(f"**一句话摘要：** {product['summary']}")
-        st.markdown(f"**使用场景：** {product['clinical_use_case']}")
-        st.caption(grade_badge(product["review_status"]))
+    if target_dossier:
+        tab_labels = (
+            ["02厂家结局", "03厂家安全", "04厂家商业", "05Memo", "06证据表", "07AI测评"]
+            if mobile_mode
+            else ["02 厂家 Outcome", "03 厂家安全", "04 厂家商业", "05 投资 memo", "06 公开证据表", "07 AI 模型评测"]
+        )
+        tab_outcomes, tab_safety, tab_adoption, tab_memo, tab_sources, tab_bench = st.tabs(tab_labels)
 
-    tab_labels = (
-        ["02结局", "03风险", "04采用", "05Memo", "06证据", "07AI测评"]
-        if mobile_mode
-        else ["02 Outcome", "03 安全风险", "04 商业采用", "05 投资 memo", "06 证据底稿", "07 AI 模型评测"]
-    )
-    tab_outcomes, tab_safety, tab_adoption, tab_memo, tab_sources, tab_bench = st.tabs(tab_labels)
+        with tab_outcomes:
+            render_target_company_outcome(target_dossier, mobile_mode=mobile_mode)
+            render_outcomes(product_outcomes, product_key_metrics)
 
-    with tab_outcomes:
-        render_outcomes(product_outcomes, product_key_metrics)
+        with tab_safety:
+            render_target_company_safety(target_dossier)
+            render_safety(product_ae)
 
-    with tab_safety:
-        render_safety(product_ae)
+        with tab_adoption:
+            render_target_company_adoption(target_dossier, mobile_mode=mobile_mode)
+            render_adoption(product_adoption, product_policy)
 
-    with tab_adoption:
-        render_adoption(product_adoption, product_policy)
+        with tab_memo:
+            render_target_company_memo(target_dossier)
+            st.markdown(read_memo(product_id))
 
-    with tab_memo:
-        st.markdown(read_memo(product_id))
+        with tab_sources:
+            render_target_evidence_table(target_dossier)
+            render_sources(product_studies)
 
-    with tab_sources:
-        render_sources(product_studies)
+        with tab_bench:
+            render_model_eval(mobile_mode=mobile_mode)
+            with st.expander("查看原始 benchmark 题库", expanded=False):
+                render_bench_cases()
+    else:
+        render_project_intro()
 
-    with tab_bench:
-        render_model_eval(mobile_mode=mobile_mode)
-        with st.expander("查看原始 benchmark 题库", expanded=False):
-            render_bench_cases()
+        with st.expander("产品/技术列表", expanded=False):
+            render_product_list(filtered)
+
+        tab_labels = (
+            ["01行业", "02结局", "03风险", "04采用", "05Memo", "06证据", "07AI测评"]
+            if mobile_mode
+            else ["01 行业证据", "02 Outcome", "03 安全风险", "04 商业采用", "05 投资 memo", "06 证据底稿", "07 AI 模型评测"]
+        )
+        tab_industry, tab_outcomes, tab_safety, tab_adoption, tab_memo, tab_sources, tab_bench = st.tabs(tab_labels)
+
+        with tab_industry:
+            st.header(f"行业 Evidence Card｜{product['name']}")
+            render_project_imagination(imagination_spaces.get(product_id), mobile_mode=mobile_mode)
+            render_claim_comparison(product_claims)
+            with st.expander("项目摘要与评分", expanded=False):
+                c1, c2, c3, c4 = st.columns(4)
+                c1.metric("领域", product["domain"])
+                c2.metric("技术类型", product["technology_type"])
+                c3.metric("证据等级", product["overall_evidence_grade"])
+                c4.metric("投资判断", product["investment_view"])
+                st.markdown(f"**一句话摘要：** {product['summary']}")
+                st.markdown(f"**使用场景：** {product['clinical_use_case']}")
+                st.caption(grade_badge(product["review_status"]))
+
+        with tab_outcomes:
+            render_outcomes(product_outcomes, product_key_metrics)
+
+        with tab_safety:
+            render_safety(product_ae)
+
+        with tab_adoption:
+            render_adoption(product_adoption, product_policy)
+
+        with tab_memo:
+            st.markdown(read_memo(product_id))
+
+        with tab_sources:
+            render_sources(product_studies)
+
+        with tab_bench:
+            render_model_eval(mobile_mode=mobile_mode)
+            with st.expander("查看原始 benchmark 题库", expanded=False):
+                render_bench_cases()
 
     st.divider()
     st.caption("Contact: wangjjwangln@gmail.com")
