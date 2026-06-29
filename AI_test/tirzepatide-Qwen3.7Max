@@ -1,0 +1,193 @@
+Mounjaro / Zepbound (tirzepatide) 证据尽调报告
+1. 结论先行
+部分支持（Partially Supported）
+Tirzepatide 在 RCT 环境下的减重疗效和糖代谢改善已有强证据支持，OSA 适应症已获 FDA 批准（2024 年 12 月）
+investor.lilly.com
+，心血管安全性已通过 SURPASS-CVOT 证实非劣效于度拉糖肽 
+www.patientcareonline.com
+。然而，真实世界留存率、停药后体重反弹、长期硬终点（MACE 优效性）及支付可及性等关键商业确定性环节，证据仍不完整或存在显著落差。从 VC/BD 尽调视角看，该产品已具备"best-in-class GLP-1"的短期商业确定性，但"终身用药模式"的长期价值叙事尚未被充分证明。
+2. 宣传拆解
+将 Eli Lilly 公开叙事拆解为以下 4 个可验证 claim：
+#
+Claim
+可验证指标
+C1
+显著减重优于现有疗法
+体重下降百分比、头对头 RCT 优效性
+C2
+改善糖代谢并带来心血管获益
+HbA1c 下降、MACE 事件率、心衰终点
+C3
+向 OSA 等肥胖并发症扩展适应症
+FDA 批准状态、AHI 下降幅度、硬终点
+C4
+疗效可持续、商业模式可长期成立
+真实世界留存率、停药反弹幅度、支付方覆盖
+3. 厂家证据
+已证明
+减重疗效（强 RCT 证据）：SURMOUNT-1 中 15mg 剂量 72 周减重 22.5%
+dom-pubs.onlinelibrary.wiley.com
+；SURMOUNT-5 头对头击败 semaglutide 2.4mg（20.2% vs 13.7%，NEJM 2025）
+www.medthority.com
+。3 年随访数据显示 15mg 组维持 22.9% 减重
+www.clinicaltrialsarena.com
+。
+糖代谢改善：SURMOUNT-2 在合并 T2D 的肥胖人群中证实显著 HbA1c 下降和体重减轻
+link.springer.com
+。
+OSA 适应症：2024 年 12 月 FDA 批准 Zepbound 用于中重度 OSA 合并肥胖成人，成为首个且唯一的 OSA 处方药
+www.consultant360.com
+www.fda.gov
+。
+心血管安全性：SURPASS-CVOT（n=13,033）证实 tirzepatide 在 MACE-3 方面非劣效于 dulaglutide，全因死亡率降低 16%
+www.patientcareonline.com
+www.tctmd.com
+。SUMMIT 试验显示心衰恶化事件减少 46%
+peptides266.com
+。
+商业验证：2025 年 Mounjaro + Zepbound 合计销售 365 亿美元，占 Lilly 总收入 56%
+www.fiercepharma.com
+；2026 Q1 Zepbound 美国销售 41.6 亿美元，同比增长 80%
+qz.com
+。
+尚未证明 / 证据缺口
+长期 MACE 优效性：SURPASS-CVOT 仅证实非劣效，尚未证明在心血管事件上优于 dulaglutide 或 semaglutide（SELECT 试验已证实 semaglutide 降低 MACE 20%）。
+停药后反弹的长期管理：SURMOUNT-4 撤药试验显示，停药 1 年后体重反弹超过减重的 25%，心肺代谢获益逆转
+www.acc.org
+。
+真实世界留存率：多项真实世界研究报告 6 个月留存率仅 68-74%
+美国卫生与公共服务部NIH
+，1 年留存率从 2021 年的 33% 改善至 2024 年的 59%
+www.jmcp.org
+，但早期停药率仍达 16-22%
+blog.healthverity.com
+。
+肌肉量流失：减重中瘦体重（lean mass）丢失比例引发关注，可能影响长期功能
+dom-pubs.onlinelibrary.wiley.com
+。
+口服制剂（orforglipron）：Lilly 自有管线中 orforglipron 预计 2025 年底提交 sNDA
+www.primetherapeutics.com
+，但尚未获批，注射剂型的长期依从性仍是瓶颈。
+4. 行业证据
+强证据层级（RCT / 监管批准）
+终点
+Tirzepatide 证据
+行业参照
+减重幅度
+SURMOUNT-5: 20.2%（vs semaglutide 13.7%）
+www.medthority.com
+STEP 系列 semaglutide ~15-17%
+OSA 适应症
+FDA 批准（SURMOUNT-OSA）
+investor.lilly.com
+无同类药物获批
+CV 安全性
+SURPASS-CVOT 非劣效
+www.patientcareonline.com
+SELECT（semaglutide）已证实 MACE 优效
+T2D 疗效
+SURPASS 系列 HbA1c 降幅 >2%
+优于基础胰岛素和 DPP-4i
+替代终点 vs 硬终点
+替代终点（已充分验证）：体重下降百分比、HbA1c、AHI（呼吸暂停低通气指数）、血压、血脂。
+硬终点（部分验证）：MACE 非劣效已证实，但 MACE 优效性尚未确立；心衰恶化事件减少 46%（SUMMIT）为积极信号
+peptides266.com
+，但需独立验证。
+患者报告终点（PRO）：SURMOUNT 系列报告了 HRQoL 改善
+dom-pubs.onlinelibrary.wiley.com
+link.springer.com
+，但缺乏与长期功能状态（如运动能力、残疾率）的直接关联。
+真实世界数据（RWD）落差
+真实世界减重效果普遍低于 RCT：1 年减重约 8.7-16.5%，而非试验中的 20%+
+link.springer.com
+www.gastroenterologyadvisor.com
+www.nature.com
+。
+主要原因为：剂量滴定不足、GI 不耐受导致停药、成本障碍、未达最大耐受剂量。
+5. 还需证据
+类别
+必须核实内容
+当前状态
+注册证
+OSA 适应症在欧洲/中国获批状态；口服 orforglipron 审批进度
+美国已批 OSA；口服制剂待批
+RCT
+SURPASS-CVOT 最终优效性分析；SURMOUNT 5 年以上随访数据
+非劣效已证实，优效待验证
+前瞻性队列
+停药后维持方案（SURMOUNT-MAINTAIN 已启动，ECO 2026 报告维持剂量有效
+www.pharmaceutical-technology.com
+x.com
+）
+初步数据积极，需长期验证
+真实世界数据
+12 个月以上留存率、剂量达标率、GI 事件真实发生率
+6 个月留存 68-74%
+美国卫生与公共服务部NIH
+，需更长随访
+安全事件
+FAERS 数据库中剂量错误、胃轻瘫、肠梗阻信号
+美国卫生与公共服务部NIH
+medshadow.org
+信号存在，需前瞻性监测
+使用率与商业化
+支付方覆盖率（Medicare Part D 2026 年纳入影响）、PBM 限制政策
+CVS Caremark 等已施加限制
+www.drugdiscoverytrends.com
+竞品防守
+Retatrutide（triple agonist）Phase 3 数据（28% 减重
+lifesciencedaily.news
+）；CagriSema；口服 GLP-1
+Retatrutide 数据预计 2025-2026 读出
+www.drugdiscoverynews.com
+6. 安全与实施风险
+风险维度
+具体风险
+影响评估
+安全性
+GI 不良事件（恶心 30-40%、腹泻 20-25%）
+www.tandfonline.com
+；罕见但严重的胃轻瘫、肠梗阻报告
+medshadow.org
+影响留存率和长期依从性
+肌肉流失
+减重中瘦体重丢失比例较高，可能影响老年患者功能状态
+dom-pubs.onlinelibrary.wiley.com
+需联合抗阻训练和蛋白补充，增加管理复杂度
+停药反弹
+SURMOUNT-4 显示停药后体重快速反弹，心肺代谢获益逆转
+www.acc.org
+挑战"终身用药"商业模式的支付方接受度
+剂量滴定
+真实世界中大量患者未达最大耐受剂量，疗效打折
+dom-pubs.onlinelibrary.wiley.com
+需要更强的患者教育和支持项目
+供应与产能
+2024-2025 年曾出现供应短缺；Lilly 大规模扩产中
+供应稳定性影响市场渗透
+支付准入
+美国商业保险覆盖不均；Medicare 2026 年可能纳入但附加条件
+支付限制是最大商业化瓶颈
+竞品替代
+Retatrutide（triple agonist）可能提供更强减重
+lifesciencedaily.news
+；口服 GLP-1 提升便利性
+2-3 年内面临内部（Lilly 自有管线）和外部竞争
+7. 投资含义
+尽调结论
+建议进入下一步尽调，但需重点验证以下假设：
+长期留存假设：真实世界 1 年留存率能否稳定在 60% 以上？GI 不耐受和成本是否是主要退出原因？
+停药反弹管理：SURMOUNT-MAINTAIN 的低剂量维持方案能否在真实世界中落地？支付方是否接受"减量维持"模式？
+支付准入：Medicare Part D 2026 年覆盖政策的具体限制条件是什么？PBM 的 step therapy 和 prior authorization 要求如何？
+竞品防守：Retatrutide Phase 3 数据读出后，tirzepatide 是否仍保持 best-in-class 地位？Lilly 自有管线内部蚕食如何管理？
+最可能的证伪路径
+短期（1-2 年）：真实世界数据显示留存率持续低于 50%，或停药反弹导致支付方收紧覆盖。
+中期（2-3 年）：Retatrutide 或 CagriSema 头对头击败 tirzepatide，或口服 GLP-1（orforglipron）未能达到预期便利性优势。
+长期（3-5 年）：心血管硬终点未能证明优于 semaglutide（SELECT 已确立标杆），或长期安全性信号（如甲状腺 C-cell 肿瘤、胰腺炎）在真实世界中显现。
+关键监测指标
+季度留存率和剂量达标率（来自 claims data）
+SURPASS-CVOT 优效性最终分析结果
+Retatrutide Phase 3 头对头数据
+Medicare 覆盖政策落地细节
+FAERS 安全性信号趋势
+总结：Tirzepatide 是当前证据最充分的 GLP-1/GIP 双靶点药物，RCT 疗效和监管批准状态支持其短期商业确定性。但"终身用药"模式的长期价值取决于真实世界留存、停药反弹管理和支付可及性，这些环节的证据仍不完整。从 VC/BD 视角，该产品值得进入深度尽调，但需对"长期商业确定性"保持审慎，重点监测真实世界留存数据和竞品进展。

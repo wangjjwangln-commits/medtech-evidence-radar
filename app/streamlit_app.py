@@ -1924,6 +1924,8 @@ def model_eval_summary(case: dict) -> pd.DataFrame:
             "必须点覆盖": f"{covered}/{total_points}",
             "红旗数": flags,
             "证据风险": evidence_risk_label(answer, total_score),
+            "测评来源": answer.get("source_type", "离线样例"),
+            "采集方式": answer.get("capture_mode", "未记录"),
             "主要扣分点": answer["key_issue"],
         }
         for dimension in dimensions:
@@ -1955,9 +1957,25 @@ def render_eval_status(case: dict, summary: pd.DataFrame) -> None:
     c2.metric("模型回答", len(case["model_answers"]))
     c3.metric("平均分", f"{average_score}/100")
     c4.metric("最佳样例", best_model)
-    st.caption(
-        f"当前为离线固定 prompt + 人工临床评分；{flagged_models} 个回答触发至少 1 条证据红旗。"
-    )
+    st.caption(case.get("evaluation_note", "当前为离线固定 prompt + 人工临床评分。"))
+    st.caption(f"{flagged_models} 个回答触发至少 1 条证据红旗。")
+
+
+def render_eval_source_notes(case: dict) -> None:
+    missing_models = case.get("missing_models", [])
+    with st.expander("测评来源与缺口", expanded=False):
+        st.markdown("**已纳入结果**")
+        for answer in case.get("model_answers", []):
+            source_file = answer.get("source_file", "未记录")
+            st.markdown(
+                f"- {answer['model_name']}：{answer.get('source_type', '未记录')}；"
+                f"{answer.get('capture_mode', '未记录')}；来源 `{source_file}`"
+            )
+        if missing_models:
+            st.markdown("**未纳入结果**")
+            for item in missing_models:
+                st.markdown(f"- {item['model_name']}：{item['reason']}")
+        st.caption("模型原文中的具体事实、引用和商业数字保留为原始输出，不自动视为项目事实；评分反映回答方法学质量。")
 
 
 def render_eval_protocol(case: dict) -> None:
@@ -2015,14 +2033,14 @@ def render_coverage_matrix(case: dict, summary: pd.DataFrame) -> None:
 
 
 def render_real_eval_upgrade_path() -> None:
-    with st.expander("如何升级为真实模型测评", expanded=False):
+    with st.expander("如何继续扩展真实测评", expanded=False):
         st.markdown(
             """
 - 固定 prompt、系统提示、用户角色和禁止检索/允许检索条件。
 - 记录模型名称、版本、调用时间、温度、是否联网、原始回答全文。
 - 保留原始输出证据：JSON/CSV、截图或日志哈希，而非仅保留整理后文字。
 - 由领域专家按 rubric 评分，关键样本做双人复核或仲裁。
-- 将“样例展示分数”和“真实测评分数”分开呈现，避免把演示样例当排行榜。
+- 扩展样本量前继续保持“离线真实结果”和“正式排行榜”分离，避免把小样本横评过度解读。
             """
         )
 
@@ -2032,7 +2050,7 @@ def render_model_summary_cards(summary: pd.DataFrame) -> None:
         with st.container(border=True):
             top_left, top_right = st.columns([2, 1])
             top_left.markdown(f"**{row['模型标签']}**")
-            top_left.caption(row["类型"])
+            top_left.caption(f"{row['类型']}｜{row.get('测评来源', '未记录')}")
             top_right.metric("总分", f"{row['总分']}/100")
             st.badge(row["结论"], color=MODEL_VERDICT_COLORS.get(row["结论"], "gray"))
             metric_cols = st.columns(3)
@@ -2059,6 +2077,18 @@ def render_single_model_detail(case: dict, summary: pd.DataFrame, mobile_mode: b
     st.badge(
         model_answer["verdict"],
         color=MODEL_VERDICT_COLORS.get(model_answer["verdict"], "gray"),
+    )
+    meta_items = [
+        f"来源：{model_answer.get('source_type', '未记录')}",
+        f"采集：{model_answer.get('capture_mode', '未记录')}",
+        f"联网：{model_answer.get('internet_mode', '未记录')}",
+        f"日期：{model_answer.get('eval_date', '未记录')}",
+    ]
+    st.caption("｜".join(meta_items))
+    st.caption(
+        f"版本/条件：{model_answer.get('model_version', '未记录')}｜"
+        f"原始来源：`{model_answer.get('source_file', '未记录')}`｜"
+        f"SHA-256：`{model_answer.get('answer_sha256', '')[:16] or '未生成'}`"
     )
 
     score_rows = []
@@ -2115,13 +2145,13 @@ def render_single_model_detail(case: dict, summary: pd.DataFrame, mobile_mode: b
             st.markdown("#### 临床复核意见")
             st.markdown(f"**主要扣分点：** {model_answer['key_issue']}")
             st.markdown(f"**临床判断：** {model_answer['clinical_review']}")
-        with st.expander("模型回答样例", expanded=True):
+        with st.expander("模型原始回答", expanded=True):
             st.write(model_answer["answer"])
     else:
         answer_col, review_col = st.columns(2, gap="large")
         with answer_col:
             with st.container(border=True):
-                st.markdown("#### 模型回答样例")
+                st.markdown("#### 模型原始回答")
                 st.write(model_answer["answer"])
         with review_col:
             with st.container(border=True):
@@ -2286,8 +2316,9 @@ def render_real_eval_capture(case: dict, mobile_mode: bool = False) -> None:
 def render_model_eval(mobile_mode: bool = False, product_id: str | None = None) -> None:
     st.subheader("ClinEvidenceBench-Med：医学模型回答循证评测")
     st.warning(
-        "透明度声明：当前页面是离线评测框架演示。固定样例为人工整理和人工评分，并非实时 API 调用结果，"
-        "不能解读为正式模型排行榜。页面下方的采集台可用于粘贴真实模型输出并导出可追溯记录。"
+        "透明度声明：当前页面展示离线真实测评结果和人工临床评分。多数回答来自 AI_test 原始输出文件；"
+        "GPT-5 Codex 由本次会话补采；Claude 暂未纳入；GLM 5.2 仅天玑案例有结果。"
+        "这不是实时 API 调用，也不能解读为正式模型排行榜。"
     )
     render_real_eval_upgrade_path()
 
@@ -2307,6 +2338,7 @@ def render_model_eval(mobile_mode: bool = False, product_id: str | None = None) 
     st.info(case["sample_status"])
     summary = model_eval_summary(case)
     render_eval_status(case, summary)
+    render_eval_source_notes(case)
     render_eval_protocol(case)
 
     if mobile_mode:
