@@ -2317,7 +2317,7 @@ def render_model_eval(mobile_mode: bool = False, product_id: str | None = None) 
     st.subheader("ClinEvidenceBench-Med：医学模型回答循证评测")
     st.warning(
         "透明度声明：当前页面展示离线真实测评结果和人工临床评分。多数回答来自 AI_test 原始输出文件；"
-        "GPT-5 Codex 由本次会话补采；Claude 暂未纳入；GLM 5.2 仅天玑案例有结果。"
+        "GPT-5.5 已由用户手动采集；Claude 暂未纳入；GLM 5.2 仅天玑案例有结果。"
         "这不是实时 API 调用，也不能解读为正式模型排行榜。"
     )
     render_real_eval_upgrade_path()
