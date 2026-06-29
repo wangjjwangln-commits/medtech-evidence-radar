@@ -282,6 +282,40 @@ def render_css() -> None:
             font-size: 0.9rem;
             opacity: 0.84;
         }
+        .quick-read-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.65rem;
+            margin: -0.2rem 0 0.85rem 0;
+        }
+        .quick-read-card {
+            border: 1px solid rgba(128, 128, 128, 0.20);
+            border-radius: 8px;
+            padding: 0.78rem 0.86rem;
+            background: var(--secondary-background-color, rgba(128, 128, 128, 0.07));
+        }
+        .quick-read-label {
+            color: var(--text-color, inherit);
+            font-size: 0.76rem;
+            font-weight: 800;
+            margin-bottom: 0.28rem;
+            opacity: 0.58;
+        }
+        .quick-read-value {
+            color: var(--text-color, inherit);
+            font-size: 0.94rem;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+        .quick-read-support {
+            border-left: 3px solid rgba(37, 111, 82, 0.56);
+        }
+        .quick-read-risk {
+            border-left: 3px solid rgba(161, 63, 57, 0.52);
+        }
+        .quick-read-action {
+            border-left: 3px solid rgba(49, 95, 157, 0.52);
+        }
         .target-fact-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -655,6 +689,7 @@ def render_css() -> None:
                 font-size: 1.32rem;
             }
             .target-fact-grid,
+            .quick-read-grid,
             .quick-asks,
             .evidence-grid,
             .memo-grid {
@@ -832,6 +867,26 @@ def render_project_disclaimer() -> None:
         "</div>",
         unsafe_allow_html=True,
     )
+
+
+def render_thirty_second_read(target: dict) -> None:
+    items = target.get("thirty_second_read", [])
+    if not items:
+        return
+
+    html = ['<div class="quick-read-grid">']
+    for item in items:
+        tone = item.get("tone", "action")
+        if tone not in {"support", "risk", "action"}:
+            tone = "action"
+        html.append(
+            f'<div class="quick-read-card quick-read-{tone}">'
+            f'<div class="quick-read-label">{escape(item.get("label", ""))}</div>'
+            f'<div class="quick-read-value">{escape(item.get("value", ""))}</div>'
+            "</div>"
+        )
+    html.append("</div>")
+    st.markdown("".join(html), unsafe_allow_html=True)
 
 
 def memo_sources(target: dict, max_items: int = 5) -> list[dict]:
@@ -1045,10 +1100,10 @@ def render_target_diligence_home(target: dict, mobile_mode: bool = False) -> Non
         '<div class="target-hero">'
         f'<div class="target-title">{escape(target.get("homepage_title", target["display_name"]))}</div>'
         f'{render_investment_decision(target)}'
-        f'<div class="target-verdict">{escape(target.get("homepage_verdict", target["one_liner"]))}</div>'
         "</div>",
         unsafe_allow_html=True,
     )
+    render_thirty_second_read(target)
     render_methodology_summary()
     render_target_facts(target)
     render_fused_investment_matrix(target)
@@ -1164,20 +1219,20 @@ def render_target_company_memo(target: dict) -> None:
         unsafe_allow_html=True,
     )
 
-    st.markdown("#### 资料真实性与投资缺口")
     quality = target.get("data_quality", {})
-    if quality:
-        st.info(quality.get("summary", ""))
-        col_a, col_b = st.columns(2)
-        with col_a:
-            st.markdown("#### 公开资料可支持")
-            for item in quality.get("verified", []):
-                st.markdown(f"- {item}")
-        with col_b:
-            st.markdown("#### 投资级判断仍缺")
-            for item in quality.get("missing", []):
-                st.markdown(f"- {item}")
-    st.caption(target["reference_note"])
+    with st.expander("资料真实性与投资缺口", expanded=False):
+        if quality:
+            st.info(quality.get("summary", ""))
+            col_a, col_b = st.columns(2)
+            with col_a:
+                st.markdown("#### 公开资料可支持")
+                for item in quality.get("verified", []):
+                    st.markdown(f"- {item}")
+            with col_b:
+                st.markdown("#### 投资级判断仍缺")
+                for item in quality.get("missing", []):
+                    st.markdown(f"- {item}")
+        st.caption(target["reference_note"])
 
 
 def render_target_evidence_table(target: dict, mobile_mode: bool = False) -> None:
