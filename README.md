@@ -53,6 +53,8 @@ streamlit run app/streamlit_app.py
 - 领域与技术类型筛选
 - 中国 VC 标的初筛首页：投资档位、30 秒尽调摘要、公开数字、方法学摘要、厂家宣传 vs 厂家公开证据矩阵、行业证据补强/反驳和 VC 动作
 - 厂家导向工作页：厂家 Outcome、厂家安全、厂家商业、投资 memo、公开证据表
+- 公开证据表：按公司公告/财报、监管/标签、NMPA 注册证、PubMed/RCT、系统综述、试验登记、行业资料等类型展示来源可信度
+- For Interview 投递页：项目亮点、临床判断、循证方法、数据工程、产品思维和 AI 评测框架的面试速览
 - 三张 Evidence Card
 - 厂家宣传 vs 证据结论对比视图
 - GRADE-lite outcome 可视化

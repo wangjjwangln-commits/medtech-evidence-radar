@@ -560,6 +560,70 @@ def render_css() -> None:
             font-weight: 700;
             opacity: 0.68;
         }
+        .source-meta-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.42rem;
+            margin: -0.22rem 0 0.52rem 0;
+        }
+        .source-pill {
+            display: inline-flex;
+            align-items: center;
+            border-radius: 999px;
+            padding: 0.12rem 0.48rem;
+            font-size: 0.72rem;
+            font-weight: 800;
+            border: 1px solid rgba(128, 128, 128, 0.24);
+            color: var(--text-color, inherit);
+            background: rgba(128, 128, 128, 0.06);
+            white-space: nowrap;
+        }
+        .source-pill-primary {
+            color: #256f52;
+            border-color: rgba(37, 111, 82, 0.32);
+            background: rgba(37, 111, 82, 0.08);
+        }
+        .source-pill-regulatory {
+            color: #315f9d;
+            border-color: rgba(49, 95, 157, 0.32);
+            background: rgba(49, 95, 157, 0.08);
+        }
+        .source-pill-secondary {
+            color: #936017;
+            border-color: rgba(147, 96, 23, 0.30);
+            background: rgba(147, 96, 23, 0.08);
+        }
+        .source-trust {
+            color: var(--text-color, inherit);
+            font-size: 0.75rem;
+            font-weight: 700;
+            opacity: 0.56;
+        }
+        .source-trust-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.56rem;
+            margin: 0.35rem 0 0.9rem 0;
+        }
+        .source-trust-card {
+            border: 1px solid rgba(128, 128, 128, 0.20);
+            border-radius: 8px;
+            padding: 0.68rem 0.76rem;
+            background: var(--secondary-background-color, rgba(128, 128, 128, 0.07));
+        }
+        .source-trust-type {
+            color: var(--text-color, inherit);
+            font-size: 0.86rem;
+            font-weight: 800;
+            line-height: 1.35;
+        }
+        .source-trust-count {
+            color: var(--text-color, inherit);
+            font-size: 0.76rem;
+            margin-top: 0.25rem;
+            opacity: 0.62;
+        }
         .evidence-link {
             display: inline-block;
             margin-top: 0.35rem;
@@ -668,6 +732,56 @@ def render_css() -> None:
         .memo-source-item a {
             text-decoration: none;
         }
+        .interview-hero {
+            border: 1px solid rgba(128, 128, 128, 0.22);
+            border-radius: 10px;
+            padding: 1rem 1.05rem;
+            background: var(--secondary-background-color, rgba(128, 128, 128, 0.08));
+            margin: 0.25rem 0 0.85rem 0;
+        }
+        .interview-title {
+            color: var(--text-color, inherit);
+            font-size: 1.08rem;
+            font-weight: 800;
+            line-height: 1.35;
+            margin-bottom: 0.36rem;
+        }
+        .interview-text {
+            color: var(--text-color, inherit);
+            font-size: 0.94rem;
+            line-height: 1.55;
+            opacity: 0.84;
+        }
+        .interview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.72rem;
+            margin: 0.45rem 0 0.9rem 0;
+        }
+        .interview-card {
+            border: 1px solid rgba(128, 128, 128, 0.20);
+            border-radius: 8px;
+            padding: 0.86rem 0.92rem;
+            background: var(--background-color, transparent);
+        }
+        .interview-card-title {
+            color: var(--text-color, inherit);
+            font-size: 0.92rem;
+            font-weight: 800;
+            margin-bottom: 0.44rem;
+        }
+        .interview-card-text {
+            color: var(--text-color, inherit);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            opacity: 0.82;
+        }
+        .interview-link-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.55rem;
+        }
         @media (max-width: 768px) {
             div[data-testid="stHorizontalBlock"] {
                 gap: 0.5rem;
@@ -691,8 +805,10 @@ def render_css() -> None:
             .target-fact-grid,
             .quick-read-grid,
             .quick-asks,
+            .source-trust-grid,
             .evidence-grid,
-            .memo-grid {
+            .memo-grid,
+            .interview-grid {
                 grid-template-columns: 1fr;
             }
             .fusion-row {
@@ -926,6 +1042,115 @@ def memo_sources(target: dict, max_items: int = 5) -> list[dict]:
     return deduped
 
 
+def canonical_source_type(item: dict) -> str:
+    text = " ".join(
+        str(item.get(key, ""))
+        for key in ("category", "source", "source_type", "url")
+    ).lower()
+    if "cochrane" in text or "meta" in text or "systematic" in text or "系统综述" in text:
+        return "系统综述/Meta"
+    if "clinicaltrials" in text or "trial registration" in text or "试验登记" in text:
+        return "试验登记"
+    if "nmpa" in text or "注册证" in text:
+        return "NMPA/注册证"
+    if "fda" in text or "prescribing" in text or "label" in text or "pi.lilly" in text or "标签" in text:
+        return "FDA/标签"
+    if "openfda" in text or "maude" in text or "安全/风险" in text or "安全监测" in text:
+        return "安全监测/标签"
+    if (
+        "pubmed" in text
+        or "pmid" in text
+        or "rct" in text
+        or "nejm" in text
+        or "jama" in text
+        or "surmount" in text
+        or "surpass" in text
+    ):
+        return "PubMed/RCT"
+    if (
+        "年报" in text
+        or "财报" in text
+        or "10-k" in text
+        or "公告" in text
+        or "sec.gov" in text
+        or "cninfo" in text
+        or "investor." in text
+    ):
+        return "公司公告/财报"
+    if "官网" in text or "产品页" in text:
+        return "公司官网"
+    if "行业" in text or "媒体" in text or "二级资料" in text:
+        return "行业/二级资料"
+    return item.get("category") or item.get("source_type") or "公开来源"
+
+
+def source_trust_level(source_type: str) -> str:
+    if source_type in {"公司公告/财报", "FDA/标签", "NMPA/注册证", "PubMed/RCT", "系统综述/Meta"}:
+        return "高"
+    if source_type in {"试验登记", "安全监测/标签", "公司官网"}:
+        return "中"
+    if source_type == "行业/二级资料":
+        return "低-中"
+    return "待复核"
+
+
+def source_pill_class(source_type: str) -> str:
+    if source_type in {"PubMed/RCT", "系统综述/Meta"}:
+        return "source-pill-primary"
+    if source_type in {"FDA/标签", "NMPA/注册证", "试验登记", "安全监测/标签"}:
+        return "source-pill-regulatory"
+    if source_type in {"公司官网", "行业/二级资料"}:
+        return "source-pill-secondary"
+    return ""
+
+
+def render_source_pill(source_type: str) -> str:
+    return f'<span class="source-pill {source_pill_class(source_type)}">{escape(source_type)}</span>'
+
+
+def all_public_sources(target: dict) -> list[dict]:
+    sources: list[dict] = []
+    for item in target.get("evidence_items", []):
+        sources.append(item)
+    for item in target.get("source_coverage", []):
+        sources.append(item)
+    for item in target.get("source_notes", []):
+        sources.append(
+            {
+                "source": item.get("label", ""),
+                "url": item.get("url", ""),
+                "category": "公开资料入口",
+            }
+        )
+    return sources
+
+
+def render_source_trust_summary(target: dict) -> None:
+    sources = all_public_sources(target)
+    if not sources:
+        return
+
+    counts: dict[str, int] = {}
+    for source in sources:
+        source_type = canonical_source_type(source)
+        counts[source_type] = counts.get(source_type, 0) + 1
+
+    sorted_items = sorted(
+        counts.items(),
+        key=lambda pair: (source_trust_level(pair[0]) != "高", pair[0]),
+    )
+    html = ['<div class="source-trust-grid">']
+    for source_type, count in sorted_items[:8]:
+        html.append(
+            '<div class="source-trust-card">'
+            f'<div class="source-trust-type">{escape(source_type)}</div>'
+            f'<div class="source-trust-count">{count} 条来源｜可信度：{escape(source_trust_level(source_type))}</div>'
+            "</div>"
+        )
+    html.append("</div>")
+    st.markdown("".join(html), unsafe_allow_html=True)
+
+
 def streamlit_badge_color(label: str) -> str:
     if label in {"公开支持", "公开强信号", "证据支持", "行业领头", "强项待拆分"}:
         return "green"
@@ -1047,11 +1272,13 @@ def render_source_coverage(target: dict) -> None:
 
     st.markdown("### 来源覆盖")
     for item in coverage:
+        source_type = canonical_source_type(item)
         with st.container(border=True):
             left, right = st.columns([0.28, 0.72])
             with left:
                 st.markdown(f"**{item['source_type']}**")
-                st.caption(item["status"])
+                st.markdown(render_source_pill(source_type), unsafe_allow_html=True)
+                st.caption(f"可信度：{source_trust_level(source_type)}｜{item['status']}")
             with right:
                 st.markdown(f"**能证明：** {item['what_it_proves']}")
                 st.markdown(f"**仍缺：** {item['what_it_cannot_prove']}")
@@ -1069,6 +1296,7 @@ def render_evidence_items(target: dict, mobile_mode: bool = False) -> None:
     for item in items:
         status = item.get("status", "")
         link = item.get("url", "")
+        source_type = canonical_source_type(item)
         html.extend(
             [
                 '<div class="evidence-card">',
@@ -1077,6 +1305,10 @@ def render_evidence_items(target: dict, mobile_mode: bool = False) -> None:
                 render_badge(status) if status else "",
                 "</div>",
                 f'<div class="evidence-source">{escape(item.get("source", ""))}</div>',
+                '<div class="source-meta-row">',
+                render_source_pill(source_type),
+                f'<span class="source-trust">可信度：{escape(source_trust_level(source_type))}</span>',
+                "</div>",
                 '<div class="evidence-label">支持什么</div>',
                 f'<div class="evidence-text">{escape(item.get("claim_supported", ""))}</div>',
                 '<div class="evidence-label">关键数字/事实</div>',
@@ -1237,6 +1469,8 @@ def render_target_company_memo(target: dict) -> None:
 
 def render_target_evidence_table(target: dict, mobile_mode: bool = False) -> None:
     st.subheader("公开证据表")
+    st.caption("来源类型用于判断证据权重：监管/标签、公司公告、RCT/系统综述通常优先于官网叙事和行业二级资料。")
+    render_source_trust_summary(target)
     render_evidence_items(target, mobile_mode=mobile_mode)
     render_source_coverage(target)
 
@@ -1273,6 +1507,82 @@ def render_target_evidence_table(target: dict, mobile_mode: bool = False) -> Non
     with st.expander("公开资料口径", expanded=False):
         for source in target["source_notes"]:
             st.markdown(f"- [{source['label']}]({source['url']})：{source['summary']}")
+
+
+def render_interview_pack(target: dict) -> None:
+    decision = investment_decision(target)
+    tier = decision.get("tier", "Diligence")
+    demo_url = f"https://medtech-evidence-radar.streamlit.app/?card={target.get('product_id', '')}"
+    github_url = "https://github.com/wangjjwangln-commits/medtech-evidence-radar"
+
+    st.subheader("For Interview｜投递包速览")
+    st.markdown(
+        '<div class="interview-hero">'
+        '<div class="interview-title">用临床判断 + 循证方法 + 产品化数据工具，做医疗科技标的独立尽调。</div>'
+        '<div class="interview-text">这个项目展示的不是单篇文献总结，而是一套可复用工作流：拆解厂家宣传、标注证据等级、识别商业采用变量，并把结论压缩成投资人可读的 memo。</div>'
+        f'<div class="interview-link-row"><a href="{demo_url}" target="_blank">打开当前 Demo</a><a href="{github_url}" target="_blank">GitHub 仓库</a></div>'
+        "</div>",
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("#### 当前标的样例")
+    st.markdown(
+        '<div class="memo-header">'
+        '<div class="memo-title-row">'
+        f'<span class="tier-pill {investment_tier_class(tier)}">{escape(tier)}</span>'
+        f'<span class="memo-title">{escape(target.get("display_name", target.get("target_product", "")))}</span>'
+        "</div>"
+        f'<div class="memo-reason">{escape(decision.get("reason", target.get("one_liner", "")))}</div>'
+        "</div>",
+        unsafe_allow_html=True,
+    )
+    render_thirty_second_read(target)
+
+    cards = [
+        (
+            "项目亮点",
+            "3 张 Evidence Card 覆盖手术机器人、介入耗材和创新药；每张卡都包含投资档位、厂家宣传 VS 证据结论、结构化 memo 和证据来源表。",
+        ),
+        (
+            "临床判断",
+            "把宣传拆成可验证 claim，区分替代终点、硬临床终点、患者价值、医生采用和医院经济账。",
+        ),
+        (
+            "循证方法",
+            "用 GRADE-lite 和 RoB2-lite 做 MVP 方法学约束，避免把机制、行业证据或厂家叙事直接外推成产品级结论。",
+        ),
+        (
+            "数据工程",
+            "把产品、outcome、研究、安全信号、商业采用、来源证据和 AI 测评样例结构化为 CSV/JSON，并由 Streamlit 动态渲染。",
+        ),
+        (
+            "产品思维",
+            "首页给 30 秒尽调摘要，Memo 给投资结论、核心逻辑、关键风险和证据来源，移动端保持单列阅读。",
+        ),
+        (
+            "AI 评测框架",
+            "ClinEvidenceBench-Med 用同一医学尽调问题评估模型回答，覆盖必须点、红旗错误、六维评分和真实输出采集台。",
+        ),
+    ]
+    html = ['<div class="interview-grid">']
+    for title, text in cards:
+        html.append(
+            '<div class="interview-card">'
+            f'<div class="interview-card-title">{escape(title)}</div>'
+            f'<div class="interview-card-text">{escape(text)}</div>'
+            "</div>"
+        )
+    html.append("</div>")
+    st.markdown("".join(html), unsafe_allow_html=True)
+
+    st.markdown("#### 面试叙述路径")
+    st.markdown(
+        "1. 先看首页 30 秒摘要，说明我如何把临床问题压缩成投资判断。\n"
+        "2. 打开 `厂家宣传VS证据结论`，展示我如何识别证据落差。\n"
+        "3. 打开 `05 投资 memo`，展示结论、核心逻辑、风险和来源。\n"
+        "4. 打开 `06 公开证据表`，说明来源可信度和证据权重。\n"
+        "5. 打开 `07 AI 模型评测`，说明后续如何评估医学 AI 的证据推理能力。"
+    )
 
 
 def render_claim_comparison(claims: pd.DataFrame) -> None:
@@ -2302,11 +2612,19 @@ def main() -> None:
 
     if target_dossier:
         tab_labels = (
-            ["02厂家结局", "03厂家安全", "04厂家商业", "05Memo", "06证据表", "07AI测评"]
+            ["02厂家结局", "03厂家安全", "04厂家商业", "05Memo", "06证据表", "07AI测评", "08投递页"]
             if mobile_mode
-            else ["02 厂家 Outcome", "03 厂家安全", "04 厂家商业", "05 投资 memo", "06 公开证据表", "07 AI 模型评测"]
+            else [
+                "02 厂家 Outcome",
+                "03 厂家安全",
+                "04 厂家商业",
+                "05 投资 memo",
+                "06 公开证据表",
+                "07 AI 模型评测",
+                "08 投递页",
+            ]
         )
-        tab_outcomes, tab_safety, tab_adoption, tab_memo, tab_sources, tab_bench = st.tabs(tab_labels)
+        tab_outcomes, tab_safety, tab_adoption, tab_memo, tab_sources, tab_bench, tab_interview = st.tabs(tab_labels)
 
         with tab_outcomes:
             render_target_company_outcome(target_dossier, mobile_mode=mobile_mode)
@@ -2333,6 +2651,9 @@ def main() -> None:
             render_model_eval(mobile_mode=mobile_mode, product_id=product_id)
             with st.expander("查看原始 benchmark 题库", expanded=False):
                 render_bench_cases()
+
+        with tab_interview:
+            render_interview_pack(target_dossier)
     else:
         render_project_intro()
 
