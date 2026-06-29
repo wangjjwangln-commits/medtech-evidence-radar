@@ -823,6 +823,17 @@ def render_methodology_summary() -> None:
     )
 
 
+def render_project_disclaimer() -> None:
+    st.markdown(
+        '<div class="method-summary">'
+        '<span class="method-label">案例声明</span>'
+        '<span class="method-text">当前案例以已上市或成熟产品为主，核心目的是用详实数据展示评估框架的工作流，'
+        '验证判断逻辑。不直接构成一/二级市场投资建议。</span>'
+        "</div>",
+        unsafe_allow_html=True,
+    )
+
+
 def memo_sources(target: dict, max_items: int = 5) -> list[dict]:
     sources: list[dict] = []
     for item in target.get("source_notes", []):
@@ -2175,6 +2186,7 @@ def main() -> None:
         '<div class="project-positioning">用循证医学方法，对医疗科技产品做独立技术尽调——告诉你哪些宣传有证据支撑，哪些只是营销话术。</div>',
         unsafe_allow_html=True,
     )
+    render_project_disclaimer()
 
     with st.sidebar:
         st.header("筛选")
